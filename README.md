@@ -1,7 +1,7 @@
 <h1 align="center">⚡ webapp7</h1>
 
 <p align="center">
-  <b>Six web-app principles — plus an optional installable-PWA rule for iOS and Android — as one installable skill for Antigravity CLI (<code>agy</code>), Claude Code, and Codex.</b><br>
+  <b>Seven web-app principles — six for every web app plus an installable-PWA rule for iOS and Android — as one installable skill for Antigravity CLI (<code>agy</code>), Claude Code, and Codex.</b><br>
   Use it when an AI coding agent builds, changes, or reviews a web app. An optional rule set covers
   count-up numbers and scroll animations.
 </p>
@@ -27,7 +27,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Technoetic/webapp7/main/docs/art/hero.png">
-    <img src="docs/art/hero.gif" width="840" alt="Play-once count-up header showing webapp7 v0.4.0 repository metrics: 6 principles, 3 hosts, 2 PWA platforms, 20 real-app checks, 16 packaging tests, and 2 CI platforms.">
+    <img src="docs/art/hero.gif" width="840" alt="Play-once count-up header showing webapp7 v0.4.0 repository metrics: 7 principles, 3 hosts, 2 PWA platforms (rule 7), 20 real-app checks, 16 packaging tests, and 2 CI platforms.">
   </picture>
 </p>
 
@@ -276,7 +276,7 @@ none, it explains the rules and invocation without creating an app.
 
 <!-- md-viz:start:repo-tree -->
 ```text
-webapp6/                           <- Repository root
+webapp7/                           <- Repository root
 |-- .agents/                       <- Codex marketplace catalog
 |   `-- plugins/                   <- Codex marketplace catalog
 |       `-- marketplace.json       <- JSON file

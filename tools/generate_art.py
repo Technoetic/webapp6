@@ -339,7 +339,7 @@ def render_hero(metrics: dict[str, object]) -> tuple[bytes, bytes]:
     tiles = [
         ("PRINCIPLES", int(metrics["principles"]), 6),
         ("HOSTS", int(metrics["hosts"]), 7),
-        ("PWA PLATFORMS", int(metrics["pwa_platforms"]), 8),
+        ("PWA RULE 7", int(metrics["pwa_platforms"]), 8),
         ("REAL-APP CHECKS", int(metrics["checks"]), 9),
         ("PACKAGING TESTS", int(metrics["tests"]), 10),
         ("CI PLATFORMS", int(metrics["ci_oses"]), 11),
@@ -352,12 +352,12 @@ def render_hero(metrics: dict[str, object]) -> tuple[bytes, bytes]:
     _stroke_rect(base, w, h, 0, 0, w, h, 3, 2)
 
     # Header title + rainbow bar + subtitle
-    _draw_text(base, w, h, 42, 30, "WEBAPP6", scale=6, c=5, gap=1)
+    _draw_text(base, w, h, 42, 30, "WEBAPP7", scale=6, c=5, gap=1)
     # Multi-segment neon accent rule under title
     bar_colors = (6, 11, 10, 7, 9, 8)
     for idx, col in enumerate(bar_colors):
         _fill_rect(base, w, h, 42 + idx * 42, 82, 42 + (idx + 1) * 42, 87, col)
-    _draw_text(base, w, h, 42, 100, "SIX WEB-APP PRINCIPLES · AGY · CLAUDE CODE · CODEX", scale=2, c=12, gap=1)
+    _draw_text(base, w, h, 42, 100, "SEVEN WEB-APP PRINCIPLES · AGY · CLAUDE CODE · CODEX", scale=2, c=12, gap=1)
     _draw_text(base, w, h, 770, 44, f"V{metrics['version']}", scale=3, c=6, gap=1)
 
     # Footer caption

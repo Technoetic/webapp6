@@ -66,7 +66,8 @@ flowchart LR
 
 > [!NOTE]
 > `docs/art/`의 모든 배지·헤더 애니메이션·벡터 도식은 외부 패키지 없이 Python 3 표준 라이브러리만으로 동작하는
-> `python tools/generate_art.py`로 생성되며 CI에서 불일치 여부를 자동 검증합니다.
+> `python tools/generate_art.py`로 생성되며 CI에서 불일치 여부를 자동 검증합니다. v0.3.0의 배너·KPI·막대·루프 애니메이션은
+> [md-viz](https://github.com/Technoetic/md-viz)의 stdlib 생성기로 `docs/art/mdviz/`에 생성했고, 역시 외부 패키지가 필요 없습니다.
 
 ## 🧱 웹앱 6원칙
 
@@ -84,8 +85,11 @@ flowchart LR
 
 ## 🚀 6원칙 한 장 정리
 
-실제 앱 합격 기준 20건 중 10건이 제6원칙(안전한 배포 갱신)을 다룹니다. 나머지 5건은 설치형 웹앱(제7원칙) 이미 열려 있던 탭은 백그라운드
-강제 새로고침 없이 새 배포를 감지하고, 다음 안전한 이동에서 대상 URL을 전체 문서로 자동 전환합니다.
+실제 앱 합격 기준 20건 중 10건이 제6원칙(안전한 배포 갱신)을 다루고, 5건은 설치형 웹앱(제7원칙)입니다.
+이미 열려 있던 탭은 백그라운드 강제 새로고침 없이 새 배포를 감지하고, 다음 안전한 이동에서 대상 URL을 전체 문서로 자동 전환합니다.
+
+**제7원칙 앱은 이렇게 확인합니다:** 애플·안드로이드 실기에서 홈 화면에 설치해 단독 실행되고, 인터넷을 끊어도 앱 셸이 뜨며,
+서비스 워커를 붙인 뒤 새 배포가 수동 새로고침 없이 들어오고 없는 파일·API는 캐시된 HTML이 아니라 진짜 404로 응답합니다.
 
 ```mermaid
 %%{init: {'layout': 'dagre', 'theme': 'base', 'themeVariables': {'lineColor': '#8B93A7', 'edgeLabelBackground': '#E8ECF5', 'fontSize': '13px'}}}%%
@@ -123,6 +127,30 @@ flowchart LR
 
 <p align="center">
   <img src="docs/art/rule6-sequence.svg" width="840" alt="열려 있던 빌드 A 탭이 빌드 B 배포 후 버전 확인을 거쳐 안전한 전체 문서 전환, 초안·저장 보호, 네트워크 실패 유지의 세 분기로 동작하는 시퀀스 다이어그램.">
+</p>
+
+<p align="center">
+  <img src="docs/art/mdviz/hero.svg" width="840" alt="webapp6 v0.3.0 배너: 원칙 7개, 실제 앱 검증 20개, iOS·안드로이드 PWA, 3호스트, 시험 16개, MIT.">
+</p>
+
+<p align="center">
+  <img src="docs/art/mdviz/kpi.svg" width="840" alt="webapp6 v0.3.0 지표: 원칙 7개(1개 신설), 실제 앱 검증 20개(+5), 호스트 3개(한 폴더), 플러그인 10개 파일, 패키징 시험 16개(CI 2개 OS), 표준 라이브러리 그림 11개, 약 40 KiB 슬림 릴리스, MIT.">
+</p>
+
+<details open>
+<summary><strong>📊 그림 모음 (외부 패키지 없이 표준 라이브러리로 생성)</strong></summary>
+
+| 🏷️ 원칙별 검증 비중 | 🎬 처리 루프 | 🚀 제6원칙 |
+|:---:|:---:|:---:|
+| ![검증 비중](docs/art/mdviz/checks.svg) | ![처리 루프](docs/art/mdviz/loop.gif) | ![제6원칙](docs/art/rule6-sequence.svg) |
+
+</details>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/art/mdviz/loop.png">
+    <img src="docs/art/mdviz/loop.gif" width="840" alt="읽기, 적용, 확인 순으로 도는 처리 루프 애니메이션.">
+  </picture>
 </p>
 
 ## 🧪 실제 앱 합격 기준
@@ -250,6 +278,7 @@ codex plugin add webapp6@technoetic-webapp6
 ├── .agents/plugins/marketplace.json     ← Codex 마켓플레이스
 ├── .github/workflows/ci.yml             ← 시험 + 아트 드리프트 + ZIP 결정성 CI (Ubuntu·Windows)
 ├── docs/art/                            ← 재현 가능한 배지, 1회 재생 히어로, 벡터 SVG 2종
+│   └── mdviz/                           ← md-viz 표준 라이브러리 SVG 3종 + 1회 재생 루프 GIF·PNG
 ├── plugins/webapp6/                     ← 3호스트 공용 단일 설치 플러그인 (~37 KiB, 10개 파일)
 │   ├── plugin.json                      ← Antigravity 매니페스트
 │   ├── .claude-plugin/plugin.json       ← Claude Code 매니페스트

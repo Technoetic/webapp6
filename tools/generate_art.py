@@ -596,7 +596,12 @@ def main(argv: list[str] | None = None) -> int:
 
     expected = build_all_assets()
     if args.check:
-        actual_files = {p for p in ART.rglob("*") if p.is_file()} if ART.exists() else set()
+        # README visuals made by the md-viz generators live beside the generated set and are not owned here.
+        visible = [
+            p for p in ART.rglob("*")
+            if p.is_file() and "mdviz" not in p.relative_to(ART).parts
+        ]
+        actual_files = set(visible)
         expected_files = set(expected)
         drift: list[str] = []
         for extra in sorted(actual_files - expected_files):
@@ -615,9 +620,10 @@ def main(argv: list[str] | None = None) -> int:
     for path, content in sorted(expected.items()):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    # Remove any stale files under docs/art not in expected
+    # Remove any stale files under docs/art not in expected (docs/art/mdviz belongs to the md-viz generators)
     for existing in sorted(ART.rglob("*")):
-        if existing.is_file() and existing not in expected:
+        rel = existing.relative_to(ART).parts
+        if existing.is_file() and existing not in expected and "mdviz" not in rel:
             existing.unlink()
     for folder in sorted(ART.rglob("*"), reverse=True):
         if folder.is_dir() and not any(folder.iterdir()):

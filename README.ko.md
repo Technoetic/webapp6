@@ -8,13 +8,13 @@
 
 <div align="center">
 
-<a href="https://github.com/Technoetic/webapp6/releases/tag/v0.2.0"><img src="docs/art/badges/release.svg" alt="Release v0.2.0"></a>
+<a href="https://github.com/Technoetic/webapp6/releases/tag/v0.3.0"><img src="docs/art/badges/release.svg" alt="Release v0.3.0"></a>
 <a href="LICENSE"><img src="docs/art/badges/license.svg" alt="License MIT"></a>
 <a href="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 <a href="#-설치"><img src="docs/art/badges/hosts.svg" alt="Hosts: agy, Claude, Codex"></a>
 <br>
 <a href="#-웹앱-6원칙"><img src="docs/art/badges/principles.svg" alt="Principles: 6 plus motion"></a>
-<a href="#-실제-앱-합격-기준"><img src="docs/art/badges/checks.svg" alt="Real-app checks: 15"></a>
+<a href="#-실제-앱-합격-기준"><img src="docs/art/badges/checks.svg" alt="Real-app checks: 20"></a>
 <a href="tests/test_plugin.py"><img src="docs/art/badges/tests.svg" alt="Tests: 16"></a>
 <a href="#-하는-일과-하지-않는-일"><img src="docs/art/badges/payload.svg" alt="Plugin payload: 10 files"></a>
 
@@ -23,13 +23,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Technoetic/webapp6/main/docs/art/hero.png">
-    <img src="docs/art/hero.gif" width="840" alt="webapp6 v0.2.0 지표(6원칙, 3호스트, 1스킬, 15개 실제 앱 검증, 16개 패키징 시험, 2개 CI OS)를 한 번만 카운트업하는 헤더 애니메이션.">
+    <img src="docs/art/hero.gif" width="840" alt="webapp6 v0.3.0 지표(6원칙, 3호스트, PWA 2플랫폼, 20개 실제 앱 검증, 16개 패키징 시험, 2개 CI OS)를 한 번만 카운트업하는 헤더 애니메이션.">
   </picture>
 </p>
 
 <div align="center">
 
-[English README](README.md) · [변경 이력](CHANGELOG.md) · [보안](SECURITY.md) · [기여 안내](CONTRIBUTING.md) · MIT 라이선스 · v0.2.0
+[English README](README.md) · [변경 이력](CHANGELOG.md) · [보안](SECURITY.md) · [기여 안내](CONTRIBUTING.md) · MIT 라이선스 · v0.3.0
 
 </div>
 
@@ -53,7 +53,7 @@ flowchart LR
     SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp6:webapp6"]:::amber
     SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp6:webapp6"]:::violet
     AG & CC & CX --> SK["📘 SKILL.md"]:::lime
-    SK --> GUIDE["references/webapp-principles.md<br/>6원칙 + 15개 합격 기준"]:::lime
+    SK --> GUIDE["references/webapp-principles.md<br/>6원칙 + 제7원칙(PWA) + 20개 합격 기준"]:::lime
     SK -. "모션 적용 시" .-> MOTION["references/motion.md<br/>카운트업 + 스크롤 규칙"]:::magenta
 
     classDef src fill:#131621,stroke:#94A3B8,color:#F8FAFC,stroke-width:2px
@@ -78,12 +78,13 @@ flowchart LR
 | 4 | 비동기 로딩과 렌더링 | `async`/`await`로 I/O 처리; 로딩·빈 값·성공·오류 구분 및 취소/요청 ID로 경합 차단. |
 | 5 | 단일 진입점과 화면 URL | 화면마다 공유 URL 부여; 딥링크·새로고침·뒤로/앞으로 동작, 없는 자산·API는 진짜 404 반환. |
 | 6 | 안전한 배포 갱신 | 열린 탭도 바뀐 배포(롤백 포함)를 감지해 다음 안전한 이동에서 대상 URL을 문서 전체로 자동 로드. |
+| 7 | 설치형 웹앱 (iOS·안드로이드 PWA) | 설치형으로 낼 때: 안정된 `id`의 매니페스트와 192/512 아이콘, 진짜 404를 지키고 배포를 숨기지 않는 버전별 서비스 워커, iOS 홈 화면 추가·안드로이드 설치를 실기에서 확인. |
 
 영문 정본 가이드: [`references/webapp-principles.md`](plugins/webapp6/skills/webapp6/references/webapp-principles.md).
 
 ## 🚀 6원칙 한 장 정리
 
-실제 앱 합격 기준 15건 중 10건이 제6원칙(안전한 배포 갱신)을 다룹니다. 이미 열려 있던 탭은 백그라운드
+실제 앱 합격 기준 20건 중 10건이 제6원칙(안전한 배포 갱신)을 다룹니다. 나머지 5건은 설치형 웹앱(제7원칙) 이미 열려 있던 탭은 백그라운드
 강제 새로고침 없이 새 배포를 감지하고, 다음 안전한 이동에서 대상 URL을 전체 문서로 자동 전환합니다.
 
 ```mermaid
@@ -132,14 +133,14 @@ flowchart LR
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'backgroundColor': '#131621', 'titleColor': '#E8ECF5', 'xAxisLabelColor': '#E8ECF5', 'yAxisLabelColor': '#E8ECF5', 'xAxisTitleColor': '#A7B0C4', 'yAxisTitleColor': '#A7B0C4', 'xAxisLineColor': '#8B93A7', 'yAxisLineColor': '#8B93A7', 'xAxisTickColor': '#8B93A7', 'yAxisTickColor': '#8B93A7', 'plotColorPalette': '#3D8BFF'}}}}%%
 xychart-beta
-    title "원칙 구간별 실제 앱 합격 기준 15건"
-    x-axis ["1-3원칙 구조", "4원칙 비동기", "5원칙 라우팅", "6원칙 배포갱신"]
+    title "원칙 구간별 실제 앱 합격 기준 20건"
+    x-axis ["1-3원칙 구조", "4원칙 비동기", "5원칙 라우팅", "6원칙 배포갱신", "7원칙 설치형"]
     y-axis "항목 수" 0 --> 10
-    bar [2, 1, 2, 10]
+    bar [2, 1, 2, 10, 5]
 ```
 
 <details>
-<summary><b>합격 기준 15건 전체 보기</b> (1–3원칙: 2 · 4원칙: 1 · 5원칙: 2 · 6원칙: 10)</summary>
+<summary><b>합격 기준 20건 전체 보기</b> (1–3원칙: 2 · 4원칙: 1 · 5원칙: 2 · 6원칙: 10 · 7원칙: 5)</summary>
 
 | 구분 | 검증 항목 |
 |---|---|
@@ -147,8 +148,24 @@ xychart-beta
 | 4원칙 비동기 | 비동기 오류·경합 |
 | 5원칙 라우팅 | 직접 링크·새로고침 · Back/Forward·404 |
 | 6원칙 배포 갱신 | 새 진입 A → B · 이미 열린 A 탭 · 시작 시점 경합 · 탭 복귀·history 복원 · dirty 입력 · 저장 중·확인 중 편집 · 롤백 B → A · 버전 조회 실패 · 데이터만 갱신 · 자산·인증 캐시 |
+| 7원칙 설치형 | 양 플랫폼 설치 · 오프라인 셸 · 서비스 워커 배포 갱신 · iOS 설치본 맥락 · 안드로이드 통합 |
 
 </details>
+
+## 📲 선택 항목: 설치형 웹앱 (iOS·안드로이드 PWA)
+
+설치형으로 배포하는 앱에만 적용합니다. 일반 웹사이트는 제7원칙을 만족할 필요가 없습니다.
+세부 영문 정본: [`references/webapp-principles.md`](plugins/webapp6/skills/webapp6/references/webapp-principles.md) 제7원칙.
+
+- **매니페스트:** `name`·`short_name`·`start_url`·`scope`·`display`·`theme_color`·`background_color`와 192·512 PNG 아이콘, 그리고 변하지 않는 `id`를 둡니다. `id`가 바뀌면 설치본이 중복됩니다.
+- **서비스 워커:** HTTPS에서만 설치되며, 앱 셸을 캐시해 오프라인을 지원하되 **배포를 숨기지 않아야** 합니다. 화면 경로에만 HTML을 돌려주고, 없는 자산·API는 네트워크로 보내 진짜 404를 유지합니다.
+- **배포 갱신:** 서비스 워커가 먼저 갱신되고 페이지가 따라옵니다. 제6원칙의 빌드 ID 비교를 설치본에도 적용하고, 초안·저장 중일 때 `skipWaiting`+`clients.claim`으로 강제 전환하지 않습니다.
+- **iOS:** 설치는 *홈 화면에 추가*뿐이고 `beforeinstallprompt`가 없습니다. 설치본은 사파리 탭과 **다른 저장소**를 쓰므로 콜드 스타트·탭 복귀를 전제로 만들고, 안전 영역(`viewport-fit=cover`·`env(safe-area-inset-*)`)과 `100vh` 의존을 점검합니다.
+- **안드로이드:** `beforeinstallprompt`를 보관해 사용자가 누를 때 띄우고, 뒤로 가기 제스처가 제5원칙 history와 맞는지, 설치본 재개 시 낡은 데이터가 없는지 확인합니다.
+- **저장 고지:** 기기 안에만 저장된 데이터는 사용자에게 숨기지 말고 알리며, 저장은 재연결 후 재시도해도 같은 결과가 나오게(멱등) 만들고 서버 확인 전에는 저장 완료로 표시하지 않습니다.
+
+> [!NOTE]
+> 실제 앱 합격 기준에 설치형 점검 5건(양 플랫폼 설치·오프라인 셸·서비스 워커 배포 갱신·iOS 설치본 맥락·안드로이드 통합)을 더했습니다.
 
 ## ✨ 선택 항목: 카운트업·스크롤 애니메이션
 
@@ -184,8 +201,8 @@ agy plugin install https://github.com/Technoetic/webapp6/tree/main/plugins/webap
 ```
 
 > [!TIP]
-> 이 불변 릴리스에 고정하려면 `https://github.com/Technoetic/webapp6/tree/v0.2.0/plugins/webapp6`을 사용하세요.
-> [릴리스 v0.2.0](https://github.com/Technoetic/webapp6/releases/tag/v0.2.0)에 결정적 슬림 플러그인 ZIP과 `SHA256SUMS.txt`도 첨부되어 있습니다.
+> 이 불변 릴리스에 고정하려면 `https://github.com/Technoetic/webapp6/tree/v0.3.0/plugins/webapp6`을 사용하세요.
+> [릴리스 v0.3.0](https://github.com/Technoetic/webapp6/releases/tag/v0.3.0)에 결정적 슬림 플러그인 ZIP과 `SHA256SUMS.txt`도 첨부되어 있습니다.
 
 ### 🤖 Claude Code
 
@@ -244,7 +261,7 @@ codex plugin add webapp6@technoetic-webapp6
 │       ├── SKILL.md                     ← 체크리스트·범위·호출 안내
 │       ├── agents/openai.yaml           ← Codex 표시 메타데이터
 │       └── references/
-│           ├── webapp-principles.md     ← 영문 정본 6원칙 + 15개 합격 기준
+│           ├── webapp-principles.md     ← 영문 정본 6원칙 + 제7원칙(PWA) + 20개 합격 기준
 │           └── motion.md                ← 영문 정본 선택 모션 규칙
 ├── tests/test_plugin.py                 ← 16개 패키징·링크·앵커·위생·아트·ZIP 시험
 └── tools/

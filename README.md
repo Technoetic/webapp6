@@ -8,13 +8,13 @@
 
 <div align="center">
 
-<a href="https://github.com/Technoetic/webapp6/releases/tag/v0.2.0"><img src="docs/art/badges/release.svg" alt="Release v0.2.0"></a>
+<a href="https://github.com/Technoetic/webapp6/releases/tag/v0.3.0"><img src="docs/art/badges/release.svg" alt="Release v0.3.0"></a>
 <a href="LICENSE"><img src="docs/art/badges/license.svg" alt="License MIT"></a>
 <a href="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 <a href="#-install"><img src="docs/art/badges/hosts.svg" alt="Hosts: agy, Claude, Codex"></a>
 <br>
 <a href="#-the-six-principles"><img src="docs/art/badges/principles.svg" alt="Principles: 6 plus motion"></a>
-<a href="#-real-app-acceptance-checks"><img src="docs/art/badges/checks.svg" alt="Real-app checks: 15"></a>
+<a href="#-real-app-acceptance-checks"><img src="docs/art/badges/checks.svg" alt="Real-app checks: 20"></a>
 <a href="tests/test_plugin.py"><img src="docs/art/badges/tests.svg" alt="Tests: 16"></a>
 <a href="#-what-the-plugin-does-and-does-not-do"><img src="docs/art/badges/payload.svg" alt="Plugin payload: 10 files"></a>
 
@@ -23,13 +23,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Technoetic/webapp6/main/docs/art/hero.png">
-    <img src="docs/art/hero.gif" width="840" alt="Play-once count-up header showing webapp6 v0.2.0 repository metrics: 6 principles, 3 hosts, 1 skill, 15 real-app checks, 16 packaging tests, and 2 CI platforms.">
+    <img src="docs/art/hero.gif" width="840" alt="Play-once count-up header showing webapp6 v0.3.0 repository metrics: 6 principles, 3 hosts, 2 PWA platforms, 20 real-app checks, 16 packaging tests, and 2 CI platforms.">
   </picture>
 </p>
 
 <div align="center">
 
-[한국어 README](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT License · v0.2.0
+[한국어 README](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT License · v0.3.0
 
 </div>
 
@@ -53,7 +53,7 @@ flowchart LR
     SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp6:webapp6"]:::amber
     SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp6:webapp6"]:::violet
     AG & CC & CX --> SK["📘 SKILL.md"]:::lime
-    SK --> GUIDE["references/webapp-principles.md<br/>6 principles + 15 checks"]:::lime
+    SK --> GUIDE["references/webapp-principles.md<br/>7 principles + 20 checks"]:::lime
     SK -. "when motion applies" .-> MOTION["references/motion.md<br/>count-up + scroll rules"]:::magenta
 
     classDef src fill:#131621,stroke:#94A3B8,color:#F8FAFC,stroke-width:2px
@@ -78,12 +78,13 @@ flowchart LR
 | 4 | Async loading & rendering | Use `async`/`await`; render loading, empty, success, and error states; cancel or guard stale races. |
 | 5 | Single entry & screen URLs | Give screens shareable URLs; deep links, refresh, and Back/Forward work; missing assets/APIs return 404. |
 | 6 | Safe deployment updates | Open tabs detect a changed build (including rollback) and full-load the target URL on clean navigation. |
+| 7 | Installable PWA (optional) | When the app is installable: one manifest with a stable `id` and 192/512 icons, a versioned service worker that keeps real 404s and never hides a deploy, and working iOS *Add to Home Screen* plus Android install on real devices. |
 
 Full canonical guide (English): [`references/webapp-principles.md`](plugins/webapp6/skills/webapp6/references/webapp-principles.md).
 
 ## 🚀 Rule 6 in one picture
 
-Rule 6 accounts for 10 of the 15 real-app acceptance checks. An already-open tab notices a changed build
+Rule 6 accounts for 10 of the 20 real-app acceptance checks. An already-open tab notices a changed build
 without forcing a background reload, and automatically loads the target URL as a full document on the next
 clean navigation.
 
@@ -133,14 +134,14 @@ from `untested` or `unsupported` rows.
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'backgroundColor': '#131621', 'titleColor': '#E8ECF5', 'xAxisLabelColor': '#E8ECF5', 'yAxisLabelColor': '#E8ECF5', 'xAxisTitleColor': '#A7B0C4', 'yAxisTitleColor': '#A7B0C4', 'xAxisLineColor': '#8B93A7', 'yAxisLineColor': '#8B93A7', 'xAxisTickColor': '#8B93A7', 'yAxisTickColor': '#8B93A7', 'plotColorPalette': '#3D8BFF'}}}}%%
 xychart-beta
-    title "15 real-app acceptance checks by rule section"
-    x-axis ["Rules 1-3 structure", "Rule 4 async", "Rule 5 routing", "Rule 6 updates"]
+    title "20 real-app acceptance checks by rule section"
+    x-axis ["Rules 1-3 structure", "Rule 4 async", "Rule 5 routing", "Rule 6 updates", "Rule 7 install"]
     y-axis "checks" 0 --> 10
-    bar [2, 1, 2, 10]
+    bar [2, 1, 2, 10, 5]
 ```
 
 <details>
-<summary><b>View all 15 acceptance checks</b> (Rules 1–3: 2 · Rule 4: 1 · Rule 5: 2 · Rule 6: 10)</summary>
+<summary><b>View all 20 acceptance checks</b> (Rules 1–3: 2 · Rule 4: 1 · Rule 5: 2 · Rule 6: 10 · Rule 7: 5)</summary>
 
 | Section | Checks |
 |---|---|
@@ -148,8 +149,24 @@ xychart-beta
 | 4 async | Async errors and races |
 | 5 routing | Direct links and refresh · Back/Forward and 404 |
 | 6 deployment updates | Fresh entry A → B · Already-open A tab · Startup race · Tab return and history restore · Dirty input · Editing while saving or checking · Rollback B → A · Version check failure · Data-only update · Asset and auth cache |
+| 7 installable | Installability · Offline shell · Deploy with service worker · iOS installed context · Android integration |
 
 </details>
+
+## 📲 Optional: installable web app (iOS and Android PWA)
+
+Apply Rule 7 only when the product ships as an installable web app; a plain website does not need
+it. Full canonical text: [`references/webapp-principles.md`](plugins/webapp6/skills/webapp6/references/webapp-principles.md) Rule 7.
+
+- **Manifest:** `name`, `short_name`, `start_url`, `scope`, `display`, `theme_color`, `background_color`, 192 and 512 PNG icons, and a stable `id` — a changing `id` duplicates installed apps.
+- **Service worker:** installation needs HTTPS. Cache the app shell for offline use without **hiding a deploy**: return HTML for screen routes only and send missing assets and APIs to the network so they stay real 404s.
+- **Deployment updates:** the service worker updates first, the page follows. Apply Rule 6's build-ID comparison to the installed app, and never call `skipWaiting` + `clients.claim` while drafts or saves are in flight.
+- **iOS:** installation is *Add to Home Screen* only, with no `beforeinstallprompt`. The installed app has its own **data store**, separate from Safari tabs, so handle cold starts and tab returns; check safe-area insets (`viewport-fit=cover`, `env(safe-area-inset-*)`) and `100vh` assumptions.
+- **Android:** capture `beforeinstallprompt` and show it on request; verify the back gesture follows Rule 5's history semantics and that resuming the installed app shows no stale data.
+- **Storage disclosure:** tell users when data is stored only on the device; keep saves idempotent so retries after reconnect are safe, and never mark a save complete before the server (or chosen offline store) confirms it.
+
+> [!NOTE]
+> Five installable checks were added to the real-app acceptance checks: both-platform install, offline shell, service-worker deploy update, iOS installed context, and Android integration.
 
 ## ✨ Optional: count-up and scroll animations
 
@@ -185,8 +202,8 @@ agy plugin install https://github.com/Technoetic/webapp6/tree/main/plugins/webap
 ```
 
 > [!TIP]
-> Pin to this immutable release: `https://github.com/Technoetic/webapp6/tree/v0.2.0/plugins/webapp6`
-> (a deterministic slim plugin ZIP + `SHA256SUMS.txt` are also attached to [Release v0.2.0](https://github.com/Technoetic/webapp6/releases/tag/v0.2.0)).
+> Pin to this immutable release: `https://github.com/Technoetic/webapp6/tree/v0.3.0/plugins/webapp6`
+> (a deterministic slim plugin ZIP + `SHA256SUMS.txt` are also attached to [Release v0.3.0](https://github.com/Technoetic/webapp6/releases/tag/v0.3.0)).
 
 ### 🤖 Claude Code
 
@@ -245,7 +262,7 @@ none, it explains the rules and invocation without creating an app.
 │       ├── SKILL.md                     ← checklist, scope, invocation
 │       ├── agents/openai.yaml           ← Codex display metadata
 │       └── references/
-│           ├── webapp-principles.md     ← English canonical 6 principles + 15 checks
+│           ├── webapp-principles.md     ← English canonical 7 principles + 20 checks
 │           └── motion.md                ← English canonical optional motion rules
 ├── tests/test_plugin.py                 ← 16 packaging, link, anchor, hygiene, art & ZIP tests
 └── tools/

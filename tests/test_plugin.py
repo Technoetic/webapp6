@@ -190,7 +190,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_canonical_references_are_complete_and_english(self):
         guide = (PLUGIN / "skills/webapp6/references/webapp-principles.md").read_text(encoding="utf-8")
-        for number in range(1, 7):
+        for number in range(1, 8):
             self.assertRegex(guide, rf"(?m)^## {number}\. ")
         for needle in (
             "### Build identity and HTTP cache",
@@ -200,11 +200,15 @@ class PackagingTests(unittest.TestCase):
             "## Verification and handoff",
             "`verified_by`",
             "v0.56.0",
+            "beforeinstallprompt",
+            "Add to Home Screen",
+            "service worker",
+            "`skipWaiting`",
         ):
             self.assertIn(needle, guide)
         matrix = guide.split("## Real-app acceptance matrix", 1)[1].split("## Verification and handoff", 1)[0]
         rows = [ln for ln in matrix.splitlines() if ln.startswith("|") and not ln.startswith(("| Check |", "|---"))]
-        self.assertEqual(len(rows), 15)
+        self.assertEqual(len(rows), 20)
         self.assertIsNone(re.search(r"[가-힣]", guide), "webapp-principles.md canonical guide must be English")
 
         motion = (PLUGIN / "skills/webapp6/references/motion.md").read_text(encoding="utf-8")

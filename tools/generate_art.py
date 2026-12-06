@@ -129,6 +129,7 @@ def collect_repo_metrics() -> dict[str, object]:
         "principles": 6,
         "hosts": 3,
         "skills": 1,
+        "pwa_platforms": 2,
         "checks": len(matrix_rows),
         "tests": test_count,
         "ci_oses": ci_os_count,
@@ -338,7 +339,7 @@ def render_hero(metrics: dict[str, object]) -> tuple[bytes, bytes]:
     tiles = [
         ("PRINCIPLES", int(metrics["principles"]), 6),
         ("HOSTS", int(metrics["hosts"]), 7),
-        ("SKILL", int(metrics["skills"]), 8),
+        ("PWA PLATFORMS", int(metrics["pwa_platforms"]), 8),
         ("REAL-APP CHECKS", int(metrics["checks"]), 9),
         ("PACKAGING TESTS", int(metrics["tests"]), 10),
         ("CI PLATFORMS", int(metrics["ci_oses"]), 11),
@@ -498,7 +499,7 @@ def render_motion_curve_svg(metrics: dict[str, object]) -> bytes:
     bar_specs = [
         (f"principles ({metrics['principles']})", 0, "#00F5D4"),
         (f"hosts ({metrics['hosts']})", 100, "#FF2E93"),
-        (f"skill ({metrics['skills']})", 200, "#C8FF00"),
+        (f"PWA platforms ({metrics['pwa_platforms']})", 200, "#C8FF00"),
         (f"checks ({metrics['checks']})", 300, "#FF9E00"),
         (f"tests ({metrics['tests']})", 400, "#7B61FF"),
         (f"CI OS ({metrics['ci_oses']})", 500, "#38BDF8"),

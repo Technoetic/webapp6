@@ -52,6 +52,7 @@ concepts, do not start app work.
 | 4. Async loading | Use async/await for I/O and dependent rendering; handle loading, HTTP/errors, cancellation, and stale-response races. |
 | 5. Single entry | Give screens URLs; support direct deep links, refresh, Back/Forward, and genuine asset/API 404s. |
 | 6. Deployment updates | Detect changed app code in already-open tabs; automatically load the intended target as a full document on the next clean navigation, protecting edits and saves. |
+| 7. Installable PWA (optional) | When the app is installable, add one manifest with 192/512 icons on a stable `id`, a versioned service worker that keeps real 404s and never hides a deploy, and working iOS *Add to Home Screen* plus Android install on real devices. |
 
 ## Rule 6 must remain explicit
 
@@ -81,6 +82,16 @@ motion, `prefers-reduced-motion` shows the final state at once, only `transform`
 `opacity` move, printing and BFCache restoration must not leave content hidden, and
 API-fed numbers never use `0` as a placeholder. The full rules and their extra checks are in
 [motion.md](references/motion.md).
+
+## Installable web app (iOS and Android PWA)
+
+When the product ships an installable web app, apply Rule 7 on both platforms; a plain
+website is not required to. HTTPS origin, one manifest (`name`, `short_name`, `start_url`,
+`scope`, `display`, 192/512 PNG icons, stable `id`), a versioned service worker that never
+hides a deploy and never returns HTML for missing assets or APIs, and the Rule 6 update path
+applied to the installed app. iOS installs via *Add to Home Screen* with no
+`beforeinstallprompt` and its own data store; Android uses `beforeinstallprompt` and browser
+integration. Verify the installed app on a real iOS and Android device, not just a tab.
 
 ## Verify and report
 

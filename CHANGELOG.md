@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-12-06
+
+- **New optional Rule 7 — installable web app on iOS and Android:** Added a PWA baseline to
+  `references/webapp-principles.md`, `SKILL.md`, and both READMEs: one manifest with a stable `id` and
+  192/512 icons, HTTPS and a versioned service worker that keeps genuine 404s and never hides a deploy,
+  the Rule 6 build-ID update path applied to installed apps, iOS *Add to Home Screen* with no
+  `beforeinstallprompt` and its separate data store, Android install prompt and back-gesture history, and
+  honest device-only storage disclosure. The six principles keep governing the same app.
+- **Five installable acceptance checks:** The real-app matrix grows from 15 to 20 rows (both-platform
+  install, offline shell, service-worker deploy update, iOS installed context, Android integration).
+- **Manifests, art, and tests aligned:** Version bumped to `0.3.0` across all host manifests and
+  marketplaces; the hero and motion artwork now report the PWA platforms instead of the skill count, and
+  the packaging tests check Rule 7 coverage and the 20-row matrix.
+
 ## 0.2.0 — 2026-11-23
 
 - **English canonical references and aligned Codex metadata:** Rewrote `references/webapp-principles.md`

@@ -2,7 +2,7 @@
 
 ## What this plugin contains
 
-Apart from its PNG icon (`assets/icon.png`), webapp6 ships text only: one skill (`SKILL.md`), two reference documents, an
+Apart from its PNG icon (`assets/icon.png`), webapp7 ships text only: one skill (`SKILL.md`), two reference documents, an
 agent display file (`agents/openai.yaml`), manifests, a README, and a license. It has no scripts, hooks,
 MCP servers, executables, or network calls, and it asks no host for extra permissions.
 

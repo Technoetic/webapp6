@@ -1,14 +1,14 @@
 {
-  "name": "technoetic-webapp6",
+  "name": "technoetic-webapp7",
   "interface": {
-    "displayName": "Technoetic webapp6"
+    "displayName": "Technoetic webapp7"
   },
   "plugins": [
     {
-      "name": "webapp6",
+      "name": "webapp7",
       "source": {
         "source": "local",
-        "path": "./plugins/webapp6"
+        "path": "./plugins/webapp7"
       },
       "policy": {
         "installation": "AVAILABLE",

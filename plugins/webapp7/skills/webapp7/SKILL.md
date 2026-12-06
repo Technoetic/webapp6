@@ -1,9 +1,9 @@
 ---
-name: webapp6
+name: webapp7
 description: "Use when creating, changing, or reviewing a web app: JavaScript/CSS structure, screen and service boundaries, async data loading, routing and deep links, deployment updates for already-open tabs, or cache behavior. Optional rules cover count-up numbers and scroll animations on landing, portfolio, and introduction pages, KPI summary areas, or on request. 웹앱을 만들거나 고치거나 검토할 때 6원칙과 선택 항목(카운트업·스크롤 애니메이션)을 적용한다."
 ---
 
-# webapp6 — six web-app principles
+# webapp7 — six web-app principles
 
 Apply six rules when building, changing, or reviewing a web app. The current user's
 instructions and project policies take priority; follow the workflow and framework already
@@ -32,8 +32,8 @@ If the invocation names no target, apply the rules to the web-app work in the cu
 conversation. If there is none, explain the six rules, the optional motion rules, and how
 to invoke this skill — do not create an app.
 
-Invocation: Claude Code `/webapp6:webapp6 <request>`, Codex `$webapp6:webapp6 <request>`,
-Antigravity CLI `/webapp6 <request>` (per the Antigravity docs). Hosts may also select the
+Invocation: Claude Code `/webapp7:webapp7 <request>`, Codex `$webapp7:webapp7 <request>`,
+Antigravity CLI `/webapp7 <request>` (per the Antigravity docs). Hosts may also select the
 skill on their own for web-app work.
 
 ## Scope

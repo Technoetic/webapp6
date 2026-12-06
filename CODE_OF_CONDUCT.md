@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We pledge to make participation in `webapp6` a respectful, constructive, and harassment-free
+We pledge to make participation in `webapp7` a respectful, constructive, and harassment-free
 experience for everyone, regardless of background or experience level.
 
 ## Expected Behavior

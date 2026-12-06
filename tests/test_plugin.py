@@ -1,4 +1,4 @@
-"""Packaging, link, anchor, hygiene, art-reproducibility, and release-ZIP tests for webapp6."""
+"""Packaging, link, anchor, hygiene, art-reproducibility, and release-ZIP tests for webapp7."""
 import json
 from pathlib import Path
 import re
@@ -12,8 +12,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "webapp6"
-SKILL = PLUGIN / "skills" / "webapp6" / "SKILL.md"
+PLUGIN = ROOT / "plugins" / "webapp7"
+SKILL = PLUGIN / "skills" / "webapp7" / "SKILL.md"
 INVISIBLE = {chr(c) for c in (
     0xFEFF, 0x00AD, 0x034F, 0x061C, 0x200B, 0x200C, 0x200D, 0x200E, 0x200F,
     0x202A, 0x202B, 0x202C, 0x202D, 0x202E, 0x2060, 0x2066, 0x2067, 0x2068,
@@ -31,10 +31,10 @@ PLUGIN_FILES = {
     ".claude-plugin/plugin.json",
     "assets/icon.png",
     ".codex-plugin/plugin.json",
-    "skills/webapp6/SKILL.md",
-    "skills/webapp6/agents/openai.yaml",
-    "skills/webapp6/references/webapp-principles.md",
-    "skills/webapp6/references/motion.md",
+    "skills/webapp7/SKILL.md",
+    "skills/webapp7/agents/openai.yaml",
+    "skills/webapp7/references/webapp-principles.md",
+    "skills/webapp7/references/motion.md",
 }
 
 
@@ -111,13 +111,13 @@ class PackagingTests(unittest.TestCase):
             load(PLUGIN / "plugin.json"),
         ]
         for host in hosts:
-            self.assertEqual(host["name"], "webapp6")
+            self.assertEqual(host["name"], "webapp7")
             self.assertEqual(host["name"], claude_entry["name"])
             self.assertEqual(host["name"], codex_entry["name"])
             self.assertEqual(host["version"], claude_entry["version"])
             self.assertEqual(host["description"], claude_entry["description"])
             self.assertEqual(host["license"], "MIT")
-            self.assertEqual(host["repository"], "https://github.com/Technoetic/webapp6")
+            self.assertEqual(host["repository"], "https://github.com/Technoetic/webapp7")
         self.assertEqual((PLUGIN / hosts[1]["skills"]).resolve(), (PLUGIN / "skills").resolve())
 
         version = claude_entry["version"]
@@ -161,11 +161,11 @@ class PackagingTests(unittest.TestCase):
 
     def test_single_skill_with_valid_front_matter(self):
         skills = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
-        self.assertEqual([p.parent.name for p in skills], ["webapp6"])
+        self.assertEqual([p.parent.name for p in skills], ["webapp7"])
         text = SKILL.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("---\n"))
         head = text.split("---", 2)[1]
-        self.assertRegex(head, r"(?m)^name: webapp6$")
+        self.assertRegex(head, r"(?m)^name: webapp7$")
         description = re.search(r'(?m)^description: "(.+)"$', head)
         self.assertIsNotNone(description)
         self.assertLessEqual(len(description.group(1)), 1024)
@@ -173,7 +173,7 @@ class PackagingTests(unittest.TestCase):
             self.assertIn(f"]({reference})", text)
 
     def test_openai_yaml_structure_and_english_alignment(self):
-        yaml_path = PLUGIN / "skills/webapp6/agents/openai.yaml"
+        yaml_path = PLUGIN / "skills/webapp7/agents/openai.yaml"
         lines = yaml_path.read_text(encoding="utf-8").splitlines()
         self.assertEqual(lines[0], "interface:")
         parsed = {}
@@ -183,13 +183,13 @@ class PackagingTests(unittest.TestCase):
             self.assertIsNotNone(m, f"invalid YAML line: {line!r}")
             parsed[m.group(1)] = m.group(2)
         self.assertEqual(set(parsed), {"display_name", "short_description", "default_prompt"})
-        self.assertTrue(parsed["default_prompt"].startswith("$webapp6:webapp6 "))
+        self.assertTrue(parsed["default_prompt"].startswith("$webapp7:webapp7 "))
         # Must stay English to match .codex-plugin/plugin.json
         for k, v in parsed.items():
             self.assertIsNone(re.search(r"[가-힣]", v), f"openai.yaml {k} should be English")
 
     def test_canonical_references_are_complete_and_english(self):
-        guide = (PLUGIN / "skills/webapp6/references/webapp-principles.md").read_text(encoding="utf-8")
+        guide = (PLUGIN / "skills/webapp7/references/webapp-principles.md").read_text(encoding="utf-8")
         for number in range(1, 8):
             self.assertRegex(guide, rf"(?m)^## {number}\. ")
         for needle in (
@@ -211,7 +211,7 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(len(rows), 20)
         self.assertIsNone(re.search(r"[가-힣]", guide), "webapp-principles.md canonical guide must be English")
 
-        motion = (PLUGIN / "skills/webapp6/references/motion.md").read_text(encoding="utf-8")
+        motion = (PLUGIN / "skills/webapp7/references/motion.md").read_text(encoding="utf-8")
         for needle in (
             "prefers-reduced-motion",
             "@media print",
@@ -303,8 +303,8 @@ class PackagingTests(unittest.TestCase):
                     cwd=ROOT, capture_output=True, text=True,
                 )
                 self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-            zips1 = list(Path(d1).glob("webapp6-plugin-*.zip"))
-            zips2 = list(Path(d2).glob("webapp6-plugin-*.zip"))
+            zips1 = list(Path(d1).glob("webapp7-plugin-*.zip"))
+            zips2 = list(Path(d2).glob("webapp7-plugin-*.zip"))
             self.assertEqual(len(zips1), 1)
             raw = zips1[0].read_bytes()
             self.assertEqual(raw, zips2[0].read_bytes())
@@ -313,7 +313,7 @@ class PackagingTests(unittest.TestCase):
             sums = (Path(d1) / "SHA256SUMS.txt").read_text(encoding="utf-8").strip()
             self.assertEqual(sums, f"{digest}  {zips1[0].name}")
             with zipfile.ZipFile(zips1[0]) as zf:
-                names = {n.removeprefix("webapp6/") for n in zf.namelist()}
+                names = {n.removeprefix("webapp7/") for n in zf.namelist()}
             self.assertEqual(names, PLUGIN_FILES)
 
     def test_ci_workflow_pins_actions_and_runs_all_checks(self):

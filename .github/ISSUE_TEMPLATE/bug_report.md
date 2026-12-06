@@ -9,7 +9,7 @@ labels: bug
 
 - Host (`agy` / Claude Code / Codex):
 - Host version:
-- `webapp6` version or commit:
+- `webapp7` version or commit:
 - OS:
 
 ## What happened

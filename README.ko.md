@@ -1,4 +1,4 @@
-<h1 align="center">⚡ webapp6</h1>
+<h1 align="center">⚡ webapp7</h1>
 
 <p align="center">
   <b>웹앱 6원칙을 Antigravity CLI(<code>agy</code>), Claude Code, Codex에 한 번에 설치하는 스킬 플러그인입니다.</b><br>
@@ -8,9 +8,9 @@
 
 <div align="center">
 
-<a href="https://github.com/Technoetic/webapp6/releases/tag/v0.3.0"><img src="docs/art/badges/release.svg" alt="Release v0.3.0"></a>
+<a href="https://github.com/Technoetic/webapp7/releases/tag/v0.4.0"><img src="docs/art/badges/release.svg" alt="Release v0.4.0"></a>
 <a href="LICENSE"><img src="docs/art/badges/license.svg" alt="License MIT"></a>
-<a href="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+<a href="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 <a href="#-설치"><img src="docs/art/badges/hosts.svg" alt="Hosts: agy, Claude, Codex"></a>
 <br>
 <a href="#-웹앱-6원칙"><img src="docs/art/badges/principles.svg" alt="Principles: 6 plus motion"></a>
@@ -22,24 +22,24 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Technoetic/webapp6/main/docs/art/hero.png">
-    <img src="docs/art/hero.gif" width="840" alt="webapp6 v0.3.0 지표(6원칙, 3호스트, PWA 2플랫폼, 20개 실제 앱 검증, 16개 패키징 시험, 2개 CI OS)를 한 번만 카운트업하는 헤더 애니메이션.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Technoetic/webapp7/main/docs/art/hero.png">
+    <img src="docs/art/hero.gif" width="840" alt="webapp7 v0.4.0 지표(6원칙, 3호스트, PWA 2플랫폼, 20개 실제 앱 검증, 16개 패키징 시험, 2개 CI OS)를 한 번만 카운트업하는 헤더 애니메이션.">
   </picture>
 </p>
 
 <div align="center">
 
-[English README](README.md) · [변경 이력](CHANGELOG.md) · [보안](SECURITY.md) · [기여 안내](CONTRIBUTING.md) · MIT 라이선스 · v0.3.0
+[English README](README.md) · [변경 이력](CHANGELOG.md) · [보안](SECURITY.md) · [기여 안내](CONTRIBUTING.md) · MIT 라이선스 · v0.4.0
 
 </div>
 
 ## 🧭 한눈에 보기
 
 <p align="center">
-  <kbd>agy</kbd> <kbd>/webapp6</kbd> &nbsp;·&nbsp; <kbd>Claude Code</kbd> <kbd>/webapp6:webapp6</kbd> &nbsp;·&nbsp; <kbd>Codex</kbd> <kbd>&#36;webapp6:webapp6</kbd>
+  <kbd>agy</kbd> <kbd>/webapp7</kbd> &nbsp;·&nbsp; <kbd>Claude Code</kbd> <kbd>/webapp7:webapp7</kbd> &nbsp;·&nbsp; <kbd>Codex</kbd> <kbd>&#36;webapp7:webapp7</kbd>
 </p>
 
-경량 플러그인 폴더 하나(`plugins/webapp6/`)에 세 호스트의 매니페스트와 단일 스킬을 담았습니다.
+경량 플러그인 폴더 하나(`plugins/webapp7/`)에 세 호스트의 매니페스트와 단일 스킬을 담았습니다.
 세 호스트 모두 동일한 영문 정본 `SKILL.md`와 두 참고 문서(`references/motion.md`는 모션이 해당할 때만 읽기)를
 공유합니다.
 
@@ -47,11 +47,11 @@
 %%{init: {'layout': 'dagre', 'theme': 'base', 'themeVariables': {'lineColor': '#8B93A7', 'edgeLabelBackground': '#E8ECF5', 'fontSize': '14px'}}}%%
 flowchart LR
     accTitle: 하나의 플러그인 폴더, 세 호스트
-    accDescr: plugins/webapp6 폴더가 Antigravity CLI, Claude Code, Codex 매니페스트를 모두 담고 하나의 SKILL.md와 두 참고 문서로 연결됩니다.
-    SRC["📁 plugins/webapp6<br/>단일 폴더"]:::src
-    SRC --> AGM["plugin.json"]:::cyan --> AG["🪐 Antigravity CLI<br/>/webapp6"]:::cyan
-    SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp6:webapp6"]:::amber
-    SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp6:webapp6"]:::violet
+    accDescr: plugins/webapp7 폴더가 Antigravity CLI, Claude Code, Codex 매니페스트를 모두 담고 하나의 SKILL.md와 두 참고 문서로 연결됩니다.
+    SRC["📁 plugins/webapp7<br/>단일 폴더"]:::src
+    SRC --> AGM["plugin.json"]:::cyan --> AG["🪐 Antigravity CLI<br/>/webapp7"]:::cyan
+    SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp7:webapp7"]:::amber
+    SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp7:webapp7"]:::violet
     AG & CC & CX --> SK["📘 SKILL.md"]:::lime
     SK --> GUIDE["references/webapp-principles.md<br/>6원칙 + 제7원칙(PWA) + 20개 합격 기준"]:::lime
     SK -. "모션 적용 시" .-> MOTION["references/motion.md<br/>카운트업 + 스크롤 규칙"]:::magenta
@@ -66,7 +66,7 @@ flowchart LR
 
 > [!NOTE]
 > `docs/art/`의 모든 배지·헤더 애니메이션·벡터 도식은 외부 패키지 없이 Python 3 표준 라이브러리만으로 동작하는
-> `python tools/generate_art.py`로 생성되며 CI에서 불일치 여부를 자동 검증합니다. v0.3.0의 배너·KPI·막대·루프 애니메이션은
+> `python tools/generate_art.py`로 생성되며 CI에서 불일치 여부를 자동 검증합니다. v0.4.0의 배너·KPI·막대·루프 애니메이션은
 > [md-viz](https://github.com/Technoetic/md-viz)의 stdlib 생성기로 `docs/art/mdviz/`에 생성했고, 역시 외부 패키지가 필요 없습니다.
 
 ## 🧱 웹앱 6원칙
@@ -81,7 +81,7 @@ flowchart LR
 | 6 | 안전한 배포 갱신 | 열린 탭도 바뀐 배포(롤백 포함)를 감지해 다음 안전한 이동에서 대상 URL을 문서 전체로 자동 로드. |
 | 7 | 설치형 웹앱 (iOS·안드로이드 PWA) | 설치형으로 낼 때: 안정된 `id`의 매니페스트와 192/512 아이콘, 진짜 404를 지키고 배포를 숨기지 않는 버전별 서비스 워커, iOS 홈 화면 추가·안드로이드 설치를 실기에서 확인. |
 
-영문 정본 가이드: [`references/webapp-principles.md`](plugins/webapp6/skills/webapp6/references/webapp-principles.md).
+영문 정본 가이드: [`references/webapp-principles.md`](plugins/webapp7/skills/webapp7/references/webapp-principles.md).
 
 ## 🚀 6원칙 한 장 정리
 
@@ -130,11 +130,11 @@ flowchart LR
 </p>
 
 <p align="center">
-  <img src="docs/art/mdviz/hero.svg" width="840" alt="webapp6 v0.3.0 배너: 원칙 7개, 실제 앱 검증 20개, iOS·안드로이드 PWA, 3호스트, 시험 16개, MIT.">
+  <img src="docs/art/mdviz/hero.svg" width="840" alt="webapp7 v0.4.0 배너: 원칙 7개, 실제 앱 검증 20개, iOS·안드로이드 PWA, 3호스트, 시험 16개, MIT.">
 </p>
 
 <p align="center">
-  <img src="docs/art/mdviz/kpi.svg" width="840" alt="webapp6 v0.3.0 지표: 원칙 7개(1개 신설), 실제 앱 검증 20개(+5), 호스트 3개(한 폴더), 플러그인 10개 파일, 패키징 시험 16개(CI 2개 OS), 표준 라이브러리 그림 11개, 약 40 KiB 슬림 릴리스, MIT.">
+  <img src="docs/art/mdviz/kpi.svg" width="840" alt="webapp7 v0.4.0 지표: 원칙 7개(1개 신설), 실제 앱 검증 20개(+5), 호스트 3개(한 폴더), 플러그인 10개 파일, 패키징 시험 16개(CI 2개 OS), 표준 라이브러리 그림 11개, 약 40 KiB 슬림 릴리스, MIT.">
 </p>
 
 <details open>
@@ -183,7 +183,7 @@ xychart-beta
 ## 📲 선택 항목: 설치형 웹앱 (iOS·안드로이드 PWA)
 
 설치형으로 배포하는 앱에만 적용합니다. 일반 웹사이트는 제7원칙을 만족할 필요가 없습니다.
-세부 영문 정본: [`references/webapp-principles.md`](plugins/webapp6/skills/webapp6/references/webapp-principles.md) 제7원칙.
+세부 영문 정본: [`references/webapp-principles.md`](plugins/webapp7/skills/webapp7/references/webapp-principles.md) 제7원칙.
 
 - **매니페스트:** `name`·`short_name`·`start_url`·`scope`·`display`·`theme_color`·`background_color`와 192·512 PNG 아이콘, 그리고 변하지 않는 `id`를 둡니다. `id`가 바뀌면 설치본이 중복됩니다.
 - **서비스 워커:** HTTPS에서만 설치되며, 앱 셸을 캐시해 오프라인을 지원하되 **배포를 숨기지 않아야** 합니다. 화면 경로에만 HTML을 돌려주고, 없는 자산·API는 네트워크로 보내 진짜 404를 유지합니다.
@@ -198,7 +198,7 @@ xychart-beta
 ## ✨ 선택 항목: 카운트업·스크롤 애니메이션
 
 랜딩·포트폴리오·소개 화면, KPI 요약 영역, 또는 사용자가 명시적으로 요청할 때만 적용합니다.
-세부 영문 정본: [`references/motion.md`](plugins/webapp6/skills/webapp6/references/motion.md).
+세부 영문 정본: [`references/motion.md`](plugins/webapp7/skills/webapp7/references/motion.md).
 
 > [!IMPORTANT]
 > 업무 입력 화면, 데이터 표, 실시간 운영 값에는 모션을 넣지 마세요. 모션 규칙과 웹앱 6원칙이
@@ -225,44 +225,44 @@ $$
 ### 🪐 Antigravity CLI (`agy`)
 
 ```sh
-agy plugin install https://github.com/Technoetic/webapp6/tree/main/plugins/webapp6
+agy plugin install https://github.com/Technoetic/webapp7/tree/main/plugins/webapp7
 ```
 
 > [!TIP]
-> 이 불변 릴리스에 고정하려면 `https://github.com/Technoetic/webapp6/tree/v0.3.0/plugins/webapp6`을 사용하세요.
-> [릴리스 v0.3.0](https://github.com/Technoetic/webapp6/releases/tag/v0.3.0)에 결정적 슬림 플러그인 ZIP과 `SHA256SUMS.txt`도 첨부되어 있습니다.
+> 이 불변 릴리스에 고정하려면 `https://github.com/Technoetic/webapp7/tree/v0.4.0/plugins/webapp7`을 사용하세요.
+> [릴리스 v0.4.0](https://github.com/Technoetic/webapp7/releases/tag/v0.4.0)에 결정적 슬림 플러그인 ZIP과 `SHA256SUMS.txt`도 첨부되어 있습니다.
 
 ### 🤖 Claude Code
 
 ```sh
-claude plugin marketplace add Technoetic/webapp6
-claude plugin install webapp6@technoetic-webapp6
+claude plugin marketplace add Technoetic/webapp7
+claude plugin install webapp7@technoetic-webapp7
 ```
 
 Claude Code 2.1.275 이상에서는 세션 안에서 한 번에 설치할 수도 있습니다:
-`/plugin install webapp6 --marketplace Technoetic/webapp6`
+`/plugin install webapp7 --marketplace Technoetic/webapp7`
 
 ### 🧠 Codex
 
 ```sh
-codex plugin marketplace add Technoetic/webapp6
-codex plugin add webapp6@technoetic-webapp6
+codex plugin marketplace add Technoetic/webapp7
+codex plugin add webapp7@technoetic-webapp7
 ```
 
 ## 🎯 사용
 
 | 호스트 | 부르는 법 |
 |---|---|
-| Claude Code | `/webapp6:webapp6 결제 화면 검토해 줘` (웹앱 작업이면 자동 선택 가능) |
-| Codex | `$webapp6:webapp6 결제 화면 검토해 줘` |
-| Antigravity CLI | `/webapp6 결제 화면 검토해 줘` (웹앱 작업이면 자동 선택 가능) |
+| Claude Code | `/webapp7:webapp7 결제 화면 검토해 줘` (웹앱 작업이면 자동 선택 가능) |
+| Codex | `$webapp7:webapp7 결제 화면 검토해 줘` |
+| Antigravity CLI | `/webapp7 결제 화면 검토해 줘` (웹앱 작업이면 자동 선택 가능) |
 
 대상을 적지 않으면 현재 대화의 웹앱 작업에 적용하고, 진행 중인 웹앱 작업이 없으면 앱을 새로 만들지 않고
 규칙과 호출법만 안내합니다.
 
 ## 🔒 하는 일과 하지 않는 일
 
-- **텍스트 + 아이콘 전용:** `assets/icon.png`(`1024×1024`) 외에 `plugins/webapp6/`은 순수 텍스트 파일만
+- **텍스트 + 아이콘 전용:** `assets/icon.png`(`1024×1024`) 외에 `plugins/webapp7/`은 순수 텍스트 파일만
   포함합니다(`SKILL.md`, 영문 정본 참고 문서 2종, `agents/openai.yaml`, 3호스트 매니페스트, `README.md`,
   `LICENSE`). 스크립트·훅·MCP 서버·네트워크 호출이 전혀 없습니다.
 - **호스트 권한 존중:** 에이전트가 임의로 설치·배포·호스트 설정을 바꾸지 않도록 지시하며, 실제 권한과
@@ -279,14 +279,14 @@ codex plugin add webapp6@technoetic-webapp6
 ├── .github/workflows/ci.yml             ← 시험 + 아트 드리프트 + ZIP 결정성 CI (Ubuntu·Windows)
 ├── docs/art/                            ← 재현 가능한 배지, 1회 재생 히어로, 벡터 SVG 2종
 │   └── mdviz/                           ← md-viz 표준 라이브러리 SVG 3종 + 1회 재생 루프 GIF·PNG
-├── plugins/webapp6/                     ← 3호스트 공용 단일 설치 플러그인 (~37 KiB, 10개 파일)
+├── plugins/webapp7/                     ← 3호스트 공용 단일 설치 플러그인 (~37 KiB, 10개 파일)
 │   ├── plugin.json                      ← Antigravity 매니페스트
 │   ├── .claude-plugin/plugin.json       ← Claude Code 매니페스트
 │   ├── .codex-plugin/plugin.json        ← Codex 매니페스트
 │   ├── README.md                        ← 플러그인 단위 안내
 │   ├── LICENSE                          ← 플러그인 동봉 MIT 라이선스 사본
 │   ├── assets/icon.png                  ← 1024 x 1024 플러그인 아이콘
-│   └── skills/webapp6/
+│   └── skills/webapp7/
 │       ├── SKILL.md                     ← 체크리스트·범위·호출 안내
 │       ├── agents/openai.yaml           ← Codex 표시 메타데이터
 │       └── references/

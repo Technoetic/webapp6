@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "webapp6"
+PLUGIN = ROOT / "plugins" / "webapp7"
 DEFAULT_EPOCH = 1795392000  # 2026-11-23T00:00:00Z
 
 
@@ -27,7 +27,7 @@ def build_zip(out_dir: Path) -> tuple[Path, Path, str]:
     manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
     version = manifest["version"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    zip_name = f"webapp6-plugin-{version}.zip"
+    zip_name = f"webapp7-plugin-{version}.zip"
     zip_path = out_dir / zip_name
     sums_path = out_dir / "SHA256SUMS.txt"
 
@@ -38,7 +38,7 @@ def build_zip(out_dir: Path) -> tuple[Path, Path, str]:
     stamp = _zip_datetime()
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for file_path in files:
-            arcname = "webapp6/" + file_path.relative_to(PLUGIN).as_posix()
+            arcname = "webapp7/" + file_path.relative_to(PLUGIN).as_posix()
             info = zipfile.ZipInfo(filename=arcname, date_time=stamp)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3  # Unix

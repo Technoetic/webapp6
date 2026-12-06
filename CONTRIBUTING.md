@@ -1,4 +1,4 @@
-# Contributing to webapp6
+# Contributing to webapp7
 
 Contributions that sharpen the six principles, tighten the real-app acceptance checks, or improve
 three-host plugin packaging are welcome.
@@ -6,7 +6,7 @@ three-host plugin packaging are welcome.
 ## Development workflow
 
 1. Fork the repository and create a topic branch from `main`.
-2. Keep `plugins/webapp6/` text-only apart from `assets/icon.png` (no runtime scripts, hooks, MCP
+2. Keep `plugins/webapp7/` text-only apart from `assets/icon.png` (no runtime scripts, hooks, MCP
    servers, or network calls).
 3. Keep all three host manifests (`plugin.json`, `.claude-plugin/plugin.json`,
    `.codex-plugin/plugin.json`) and `.claude-plugin/marketplace.json` synchronized.
@@ -28,8 +28,8 @@ three-host plugin packaging are welcome.
    If you have Claude Code or Antigravity CLI installed, also verify:
 
    ```sh
-   claude plugin validate --profile directory plugins/webapp6
-   agy plugin validate --strict plugins/webapp6
+   claude plugin validate --profile directory plugins/webapp7
+   agy plugin validate --strict plugins/webapp7
    ```
 
 ## Style and hygiene

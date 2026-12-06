@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency Python 3 stdlib generator for all webapp6 README art assets.
+"""Zero-dependency Python 3 stdlib generator for all webapp7 README art assets.
 
 Generates deterministically under docs/art/:
   - docs/art/badges/*.svg     (7 two-tone WCAG-contrasted SVG badges)
@@ -26,7 +26,7 @@ from xml.sax.saxutils import escape
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "webapp6"
+PLUGIN = ROOT / "plugins" / "webapp7"
 ART = ROOT / "docs" / "art"
 
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -107,7 +107,7 @@ def collect_repo_metrics() -> dict[str, object]:
     plugin_files = [p for p in PLUGIN.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
     plugin_bytes = sum(p.stat().st_size for p in plugin_files)
 
-    guide_text = (PLUGIN / "skills/webapp6/references/webapp-principles.md").read_text(encoding="utf-8")
+    guide_text = (PLUGIN / "skills/webapp7/references/webapp-principles.md").read_text(encoding="utf-8")
     matrix_section = guide_text.split("## Real-app acceptance matrix", 1)[1].split("## Verification and handoff", 1)[0]
     matrix_rows = [
         ln for ln in matrix_section.splitlines()
@@ -404,7 +404,7 @@ def render_hero(metrics: dict[str, object]) -> tuple[bytes, bytes]:
 
 
 def render_rule6_sequence_svg(version: str) -> bytes:
-    ver = escape(f"webapp6 v{version}")
+    ver = escape(f"webapp7 v{version}")
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
   <title id="title">Rule 6 sequence diagram: already-open tab meets a new deployment</title>
   <desc id="desc">An open tab running build A checks a fresh same-origin version endpoint after build B deploys. Clean navigation automatically loads the target URL as a full document; dirty edits or saves in flight are protected; network failures keep build A usable.</desc>
@@ -483,7 +483,7 @@ def render_rule6_sequence_svg(version: str) -> bytes:
 
 
 def render_motion_curve_svg(metrics: dict[str, object]) -> bytes:
-    ver = escape(f"webapp6 v{metrics['version']}")
+    ver = escape(f"webapp7 v{metrics['version']}")
     # Sample cubic ease-out polyline for left chart (x: 74..434, y: 294..94)
     x0, x1, y0, y1 = 74.0, 434.0, 294.0, 94.0
     pts = []

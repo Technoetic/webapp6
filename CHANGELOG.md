@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 — 2026-12-06
+
+- **Repository, plugin, and skill renamed `webapp7`:** The project outgrew its name once Rule 7 made
+  seven principles, so the repository, the installable folder (`plugins/webapp7/`), the skill
+  (`/webapp7`, `$webapp7:webapp7`, `/webapp7:webapp7`), the marketplace id (`webapp7@technoetic-webapp7`),
+  and every manifest, doc, and test now say `webapp7`. Existing links to `Technoetic/webapp6` redirect.
+- **md-viz visuals for both READMEs:** Added stdlib-generated `docs/art/mdviz/` (pure-SVG hero, KPI strip,
+  rule-mix bar, play-once loop GIF + PNG, ASCII-aligned repo tree), a gallery, a `<kbd>` capability row, and
+  `<!-- md-viz:start:repo-tree -->` slot markers; `tools/generate_art.py` leaves `docs/art/mdviz` to the
+  md-viz generators in both `--check` and generation.
+- **Install command change:** hosts must be re-added from `Technoetic/webapp7`
+  (`claude plugin marketplace add Technoetic/webapp7`, `agy plugin install …/webapp7/tree/v0.4.0/plugins/webapp7`).
+
 ## 0.3.0 — 2026-12-06
 
 - **New optional Rule 7 — installable web app on iOS and Android:** Added a PWA baseline to
@@ -37,7 +50,7 @@
 
 ## 0.1.0 — 2026-11-23
 
-- First release: the `webapp6` skill for Antigravity CLI, Claude Code, and Codex from one plugin folder.
+- First release: the `webapp7` skill for Antigravity CLI, Claude Code, and Codex from one plugin folder.
 - Six web-app principles and the real-app acceptance matrix, adapted from Technoetic/agentic-vault (MIT).
 - Optional count-up and scroll-animation rules with their own verification steps.
 - Packaging tests and CI on Ubuntu and Windows.

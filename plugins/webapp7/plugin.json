@@ -1,17 +1,17 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-  "name": "webapp6",
-  "version": "0.3.0",
+  "name": "webapp7",
+  "version": "0.4.0",
   "license": "MIT",
   "description": "Six web-app principles for building, changing, and reviewing web apps (responsibility modules, layered CSS, screen/service boundaries, async loading, navigable URLs, safe deployment updates for already-open tabs; optional installable PWA on iOS and Android) plus optional count-up and scroll-animation rules.",
   "author": {
     "name": "Technoetic"
   },
-  "homepage": "https://github.com/Technoetic/webapp6",
-  "repository": "https://github.com/Technoetic/webapp6",
-  "displayName": "webapp6",
+  "homepage": "https://github.com/Technoetic/webapp7",
+  "repository": "https://github.com/Technoetic/webapp7",
+  "displayName": "webapp7",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
-    "Review this web app against the six webapp6 principles and report verified and untested items separately."
+    "Review this web app against the six webapp7 principles and report verified and untested items separately."
   ]
 }

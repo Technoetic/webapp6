@@ -1,4 +1,4 @@
-<h1 align="center">⚡ webapp6</h1>
+<h1 align="center">⚡ webapp7</h1>
 
 <p align="center">
   <b>Six web-app principles — plus an optional installable-PWA rule for iOS and Android — as one installable skill for Antigravity CLI (<code>agy</code>), Claude Code, and Codex.</b><br>
@@ -8,9 +8,9 @@
 
 <div align="center">
 
-<a href="https://github.com/Technoetic/webapp6/releases/tag/v0.3.0"><img src="docs/art/badges/release.svg" alt="Release v0.3.0"></a>
+<a href="https://github.com/Technoetic/webapp7/releases/tag/v0.4.0"><img src="docs/art/badges/release.svg" alt="Release v0.4.0"></a>
 <a href="LICENSE"><img src="docs/art/badges/license.svg" alt="License MIT"></a>
-<a href="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp6/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+<a href="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 <a href="#-install"><img src="docs/art/badges/hosts.svg" alt="Hosts: agy, Claude, Codex"></a>
 <br>
 <a href="#-the-seven-principles"><img src="docs/art/badges/principles.svg" alt="Principles: 6 plus installable PWA and motion"></a>
@@ -21,33 +21,33 @@
 </div>
 
 <p align="center">
-  <img src="docs/art/mdviz/hero.svg" width="840" alt="webapp6 v0.3.0 banner: 7 rules, 20 real-app checks, iOS and Android PWA, 3 hosts, 16 tests, MIT.">
+  <img src="docs/art/mdviz/hero.svg" width="840" alt="webapp7 v0.4.0 banner: 7 rules, 20 real-app checks, iOS and Android PWA, 3 hosts, 16 tests, MIT.">
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Technoetic/webapp6/main/docs/art/hero.png">
-    <img src="docs/art/hero.gif" width="840" alt="Play-once count-up header showing webapp6 v0.3.0 repository metrics: 6 principles, 3 hosts, 2 PWA platforms, 20 real-app checks, 16 packaging tests, and 2 CI platforms.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Technoetic/webapp7/main/docs/art/hero.png">
+    <img src="docs/art/hero.gif" width="840" alt="Play-once count-up header showing webapp7 v0.4.0 repository metrics: 6 principles, 3 hosts, 2 PWA platforms, 20 real-app checks, 16 packaging tests, and 2 CI platforms.">
   </picture>
 </p>
 
 <div align="center">
 
-[한국어 README](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT License · v0.3.0
+[한국어 README](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT License · v0.4.0
 
 </div>
 
 <p align="center">
-  <kbd>agy</kbd> <kbd>/webapp6</kbd> &nbsp;·&nbsp; <kbd>Claude Code</kbd> <kbd>/webapp6:webapp6</kbd> &nbsp;·&nbsp; <kbd>Codex</kbd> <kbd>&#36;webapp6:webapp6</kbd> &nbsp;·&nbsp; <kbd>0 external deps</kbd> <kbd>Python stdlib art</kbd>
+  <kbd>agy</kbd> <kbd>/webapp7</kbd> &nbsp;·&nbsp; <kbd>Claude Code</kbd> <kbd>/webapp7:webapp7</kbd> &nbsp;·&nbsp; <kbd>Codex</kbd> <kbd>&#36;webapp7:webapp7</kbd> &nbsp;·&nbsp; <kbd>0 external deps</kbd> <kbd>Python stdlib art</kbd>
 </p>
 
 <p align="center">
-  <img src="docs/art/mdviz/kpi.svg" width="840" alt="webapp6 v0.3.0 KPI strip: 7 rules (1 new), 20 real-app checks (+5), 3 hosts from one folder, 10 plugin files (text and icon), 16 packaging tests on 2 CI OS, 11 stdlib art assets without drift, ~40 KiB slim release, MIT license.">
+  <img src="docs/art/mdviz/kpi.svg" width="840" alt="webapp7 v0.4.0 KPI strip: 7 rules (1 new), 20 real-app checks (+5), 3 hosts from one folder, 10 plugin files (text and icon), 16 packaging tests on 2 CI OS, 11 stdlib art assets without drift, ~40 KiB slim release, MIT license.">
 </p>
 
 ## 🧭 At a glance
 
-One lightweight plugin folder (`plugins/webapp6/`) carries a manifest for each host and a single skill.
+One lightweight plugin folder (`plugins/webapp7/`) carries a manifest for each host and a single skill.
 All three hosts receive the same English canonical `SKILL.md` and two reference guides (`references/motion.md`
 is read only when count-up or scroll animations are in scope).
 
@@ -55,11 +55,11 @@ is read only when count-up or scroll animations are in scope).
 %%{init: {'layout': 'dagre', 'theme': 'base', 'themeVariables': {'lineColor': '#8B93A7', 'edgeLabelBackground': '#E8ECF5', 'fontSize': '14px'}}}%%
 flowchart LR
     accTitle: One plugin folder, three hosts
-    accDescr: plugins/webapp6 holds manifests for Antigravity CLI, Claude Code, and Codex. All three load skills/webapp6/SKILL.md, which points to references/webapp-principles.md (rules 1-7 and 20 checks) and optionally references/motion.md.
-    SRC["📁 plugins/webapp6<br/>one folder"]:::src
-    SRC --> AGM["plugin.json"]:::cyan --> AG["🪐 Antigravity CLI<br/>/webapp6"]:::cyan
-    SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp6:webapp6"]:::amber
-    SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp6:webapp6"]:::violet
+    accDescr: plugins/webapp7 holds manifests for Antigravity CLI, Claude Code, and Codex. All three load skills/webapp7/SKILL.md, which points to references/webapp-principles.md (rules 1-7 and 20 checks) and optionally references/motion.md.
+    SRC["📁 plugins/webapp7<br/>one folder"]:::src
+    SRC --> AGM["plugin.json"]:::cyan --> AG["🪐 Antigravity CLI<br/>/webapp7"]:::cyan
+    SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp7:webapp7"]:::amber
+    SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp7:webapp7"]:::violet
     AG & CC & CX --> SK["📘 SKILL.md"]:::lime
     SK --> GUIDE["references/webapp-principles.md<br/>rules 1-7 + 20 checks"]:::lime
     SK -. "when motion applies" .-> MOTION["references/motion.md<br/>count-up + scroll rules"]:::magenta
@@ -76,7 +76,7 @@ flowchart LR
 > Every badge, banner, KPI strip, bar chart, and loop animation in `docs/art/` is generated from this
 > repository by Python 3 standard-library scripts — `tools/generate_art.py` for the original set and the
 > [md-viz](https://github.com/Technoetic/md-viz) generators (`docs/art/mdviz/`) for the visuals added in
-> v0.3.0 — and `python tools/generate_art.py --check` fails CI on any drift.
+> v0.4.0 — and `python tools/generate_art.py --check` fails CI on any drift.
 
 ## 🧱 The seven principles
 
@@ -90,7 +90,7 @@ flowchart LR
 | 6 | Safe deployment updates | Open tabs detect a changed build (including rollback) and full-load the target URL on clean navigation. |
 | 7 | Installable PWA (optional) | When the app is installable: one manifest with a stable `id` and 192/512 icons, a versioned service worker that keeps real 404s and never hides a deploy, and working iOS *Add to Home Screen* plus Android install on real devices. |
 
-Full canonical guide (English): [`references/webapp-principles.md`](plugins/webapp6/skills/webapp6/references/webapp-principles.md).
+Full canonical guide (English): [`references/webapp-principles.md`](plugins/webapp7/skills/webapp7/references/webapp-principles.md).
 
 > [!IMPORTANT]
 > Rule 7 applies only when the product ships an **installable** web app. Rules 1–6 keep governing the
@@ -195,7 +195,7 @@ xychart-beta
 ## ✨ Optional: count-up and scroll animations
 
 Apply **only** for landing, portfolio, and introduction pages, KPI summaries, or on explicit request.
-See [`references/motion.md`](plugins/webapp6/skills/webapp6/references/motion.md).
+See [`references/motion.md`](plugins/webapp7/skills/webapp7/references/motion.md).
 
 > [!IMPORTANT]
 > Never add motion to data-entry screens, tables, or live operational values. If any motion rule conflicts
@@ -222,44 +222,44 @@ $$
 ### 🪐 Antigravity CLI (`agy`)
 
 ```sh
-agy plugin install https://github.com/Technoetic/webapp6/tree/main/plugins/webapp6
+agy plugin install https://github.com/Technoetic/webapp7/tree/main/plugins/webapp7
 ```
 
 > [!TIP]
-> Pin to this immutable release: `https://github.com/Technoetic/webapp6/tree/v0.3.0/plugins/webapp6`
-> (a deterministic slim plugin ZIP + `SHA256SUMS.txt` are also attached to [Release v0.3.0](https://github.com/Technoetic/webapp6/releases/tag/v0.3.0)).
+> Pin to this immutable release: `https://github.com/Technoetic/webapp7/tree/v0.4.0/plugins/webapp7`
+> (a deterministic slim plugin ZIP + `SHA256SUMS.txt` are also attached to [Release v0.4.0](https://github.com/Technoetic/webapp7/releases/tag/v0.4.0)).
 
 ### 🤖 Claude Code
 
 ```sh
-claude plugin marketplace add Technoetic/webapp6
-claude plugin install webapp6@technoetic-webapp6
+claude plugin marketplace add Technoetic/webapp7
+claude plugin install webapp7@technoetic-webapp7
 ```
 
 On Claude Code 2.1.275 or later, you can also install in one step inside a session:
-`/plugin install webapp6 --marketplace Technoetic/webapp6`
+`/plugin install webapp7 --marketplace Technoetic/webapp7`
 
 ### 🧠 Codex
 
 ```sh
-codex plugin marketplace add Technoetic/webapp6
-codex plugin add webapp6@technoetic-webapp6
+codex plugin marketplace add Technoetic/webapp7
+codex plugin add webapp7@technoetic-webapp7
 ```
 
 ## 🎯 Use
 
 | Host | Invocation |
 |---|---|
-| Claude Code | `/webapp6:webapp6 review the checkout page` (or let it trigger on web-app work) |
-| Codex | `$webapp6:webapp6 review the checkout page` |
-| Antigravity CLI | `/webapp6 review the checkout page` (or let it trigger on web-app work) |
+| Claude Code | `/webapp7:webapp7 review the checkout page` (or let it trigger on web-app work) |
+| Codex | `$webapp7:webapp7 review the checkout page` |
+| Antigravity CLI | `/webapp7 review the checkout page` (or let it trigger on web-app work) |
 
 With no target, the skill applies the rules to the web-app work in the current conversation; if there is
 none, it explains the rules and invocation without creating an app.
 
 ## 🔒 What the plugin does and does not do
 
-- **Text + icon only:** Apart from `assets/icon.png` (`1024×1024`), `plugins/webapp6/` ships only text
+- **Text + icon only:** Apart from `assets/icon.png` (`1024×1024`), `plugins/webapp7/` ships only text
   (`SKILL.md`, two English canonical reference docs, `agents/openai.yaml`, three host manifests, `README.md`,
   and `LICENSE`). Zero scripts, hooks, MCP servers, or network calls.
 - **Respects host approvals:** The skill instructs agents not to install, deploy, or change host settings
@@ -292,17 +292,17 @@ webapp6/                           <- Repository root
 |-- docs/                          <- Generated README visuals
 |   `-- art/                       <- Reproducible badges, play-once hero, 2 vector SVGs
 |       |-- badges/                <- Seven generated SVG badges
-|       |-- mdviz/                 <- md-viz stdlib SVGs + play-once loop GIF
+|       |-- mdviz/                 <- mdviz directory
 |       |-- hero.gif               <- GIF file
 |       |-- hero.png               <- PNG file
 |       |-- motion-curve.svg       <- SVG file
 |       `-- rule6-sequence.svg     <- SVG file
 |-- plugins/                       <- Installable plugin folder
-|   `-- webapp6/                   <- Single folder installed by all three hosts
+|   `-- webapp7/                   <- webapp7 directory
 |       |-- .claude-plugin/        <- .claude-plugin directory
 |       |-- .codex-plugin/         <- .codex-plugin directory
-|       |-- assets/                <- Plugin icon only
-|       |-- skills/                <- The one skill
+|       |-- assets/                <- Static images & visual assets
+|       |-- skills/                <- Reusable agent skills
 |       |-- LICENSE                <- Open-source license
 |       |-- plugin.json            <- Plugin manifest
 |       `-- README.md              <- Primary repository guide
@@ -327,6 +327,6 @@ webapp6/                           <- Repository root
 
 The six principles are adapted from `docs/webapp-principles.md` in
 [Technoetic/agentic-vault](https://github.com/Technoetic/agentic-vault) (`v0.56.0`, MIT) for standalone
-installation. Rule 7 (installable web app on iOS and Android) was added in v0.3.0. Visuals are generated by
+installation. Rule 7 (installable web app on iOS and Android) was added in v0.4.0. Visuals are generated by
 [md-viz](https://github.com/Technoetic/md-viz) (MIT) and this repository's own stdlib scripts. Released under
 the [MIT License](LICENSE).

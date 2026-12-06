@@ -2,7 +2,7 @@
 
 > Adapted from `docs/webapp-principles.md` in [Technoetic/agentic-vault](https://github.com/Technoetic/agentic-vault) (`v0.56.0`, MIT) for standalone installation across Antigravity CLI, Claude Code, and Codex.
 
-These six principles govern how an AI coding agent builds, modifies, or reviews a web application. The [webapp6 skill](../SKILL.md) points all three hosts to this canonical guide.
+These six principles govern how an AI coding agent builds, modifies, or reviews a web application. The [webapp7 skill](../SKILL.md) points all three hosts to this canonical guide.
 
 Always prioritize the current user's explicit instructions and project policies, and follow the existing workflow and framework already chosen for the repository. Keep an existing structure whenever it fulfills the same responsibility. Reading this guide grants no permission to install packages, deploy, alter host settings, or save documents. Read-only reviews report findings and evidence without modifying files. Do not start web-app work solely because an ordinary document mentions websites or explains web concepts.
 

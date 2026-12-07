@@ -108,6 +108,7 @@ def collect_repo_metrics() -> dict[str, object]:
     plugin_bytes = sum(p.stat().st_size for p in plugin_files)
 
     guide_text = (PLUGIN / "skills/webapp7/references/webapp-principles.md").read_text(encoding="utf-8")
+    principle_count = len(re.findall(r"(?m)^## \d+\. ", guide_text))
     matrix_section = guide_text.split("## Real-app acceptance matrix", 1)[1].split("## Verification and handoff", 1)[0]
     matrix_rows = [
         ln for ln in matrix_section.splitlines()
@@ -126,7 +127,7 @@ def collect_repo_metrics() -> dict[str, object]:
 
     return {
         "version": version,
-        "principles": 6,
+        "principles": principle_count,
         "hosts": 3,
         "skills": 1,
         "pwa_platforms": 2,
@@ -339,7 +340,7 @@ def render_hero(metrics: dict[str, object]) -> tuple[bytes, bytes]:
     tiles = [
         ("PRINCIPLES", int(metrics["principles"]), 6),
         ("HOSTS", int(metrics["hosts"]), 7),
-        ("PWA RULE 7", int(metrics["pwa_platforms"]), 8),
+        ("PWA PLATFORMS", int(metrics["pwa_platforms"]), 8),
         ("REAL-APP CHECKS", int(metrics["checks"]), 9),
         ("PACKAGING TESTS", int(metrics["tests"]), 10),
         ("CI PLATFORMS", int(metrics["ci_oses"]), 11),
@@ -578,7 +579,7 @@ def build_all_assets() -> dict[Path, bytes]:
         ART / "badges" / "release.svg": badge_svg("RELEASE", f"v{ver}", "#00F5D4"),
         ART / "badges" / "license.svg": badge_svg("LICENSE", "MIT", "#C8FF00"),
         ART / "badges" / "hosts.svg": badge_svg("HOSTS", "agy · Claude · Codex", "#38BDF8"),
-        ART / "badges" / "principles.svg": badge_svg("PRINCIPLES", "6 + motion", "#FF2E93"),
+        ART / "badges" / "principles.svg": badge_svg("PRINCIPLES", f"{m['principles']} (6 + PWA)", "#FF2E93"),
         ART / "badges" / "checks.svg": badge_svg("REAL-APP CHECKS", str(m["checks"]), "#FF9E00"),
         ART / "badges" / "tests.svg": badge_svg("TESTS", str(m["tests"]), "#7B61FF"),
         ART / "badges" / "payload.svg": badge_svg("PLUGIN", f"{m['plugin_files']} files · {kb} KiB", "#00F5D4"),

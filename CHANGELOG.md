@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 — 2026-12-12
+
+- Test Android install prompts before installation. Cover dismissal, missing events,
+  installed launch, Back and resume. Check account changes offline and updates across tabs.
+- Keep keyboard focus and printed content visible when motion effects are enabled.
+- Reject extra, missing or linked entries in both release builds and reproducibility checks.
+  The plugin still contains nine text files and one PNG icon.
+- Check the acceptance matrix and key instructions for regressions. Include the README banner
+  and snapshot in the generated asset checks. Align all host descriptions and both guides.
+- Add `tools/verify_hosts.py` for local installation checks in disposable CLI profiles.
+  The tool and tests stay outside the plugin.
+
+Use `/webapp7:webapp7` in Claude Code, `$webapp7:webapp7` in Codex or `/webapp7` in Antigravity CLI.
+Rule 7 first shipped in v0.3.0. The project took the name `webapp7` in v0.4.0.
+
 ## 0.4.0 — 2026-12-06
 
 - **Repository, plugin, and skill renamed `webapp7`:** The project outgrew its name once Rule 7 made

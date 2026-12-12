@@ -7,7 +7,7 @@
 
 <div align="center">
 
-<a href="https://github.com/Technoetic/webapp7/releases/tag/v0.4.0"><img src="docs/art/badges/release.svg" alt="Release v0.4.0"></a>
+<a href="https://github.com/Technoetic/webapp7/releases/tag/v0.5.0"><img src="docs/art/badges/release.svg" alt="Release v0.5.0"></a>
 <a href="LICENSE"><img src="docs/art/badges/license.svg" alt="License MIT"></a>
 <a href="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 <a href="#-install"><img src="docs/art/badges/hosts.svg" alt="Hosts: agy, Claude, Codex"></a>
@@ -15,18 +15,18 @@
 <a href="#-the-seven-principles"><img src="docs/art/badges/principles.svg" alt="Principles: 7 (6 + PWA)"></a>
 <a href="#-rule-7-installable-pwa-ios--android"><img src="docs/art/mdviz/badge-pwa.svg" alt="Rule 7: iOS & Android PWA"></a>
 <a href="#-real-app-acceptance-checks"><img src="docs/art/badges/checks.svg" alt="Real-app checks: 20"></a>
-<a href="tests/test_plugin.py"><img src="docs/art/badges/tests.svg" alt="Tests: 16"></a>
-<a href="#-what-the-plugin-does-and-does-not-do"><img src="docs/art/badges/payload.svg" alt="Plugin payload: 10 files · 43 KiB"></a>
+<a href="tests/"><img src="docs/art/badges/tests.svg" alt="Tests: 40"></a>
+<a href="#-what-the-plugin-does-and-does-not-do"><img src="docs/art/badges/payload.svg" alt="Plugin payload: 10 files · 44 KiB"></a>
 
 </div>
 
 <p align="center">
-  <img src="docs/art/mdviz/hero.svg" width="880" alt="webapp7 v0.4.0 hero banner: 7 Web-App Principles — six core rules plus optional iOS and Android PWA, 20 real-app checks, 3 AI hosts, 16 packaging tests, MIT.">
+  <img src="docs/art/mdviz/hero.svg" width="880" alt="webapp7 v0.5.0 hero banner: 7 Web-App Principles — six core rules plus optional iOS and Android PWA, 20 real-app checks, 3 AI hosts, 40 automated tests, MIT.">
 </p>
 
 <div align="center">
 
-[한국어 README](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE) · **v0.4.0**
+[한국어 README](README.ko.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE) · **v0.5.0**
 
 </div>
 
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/art/mdviz/kpi.svg" width="880" alt="webapp7 v0.4.0 snapshot KPI strip: 7 principles (+1 PWA), 20 real-app acceptance checks (+5 new), 3 AI hosts from one folder, and 10 plugin files (~43 KiB, text + icon only).">
+  <img src="docs/art/mdviz/kpi.svg" width="880" alt="webapp7 v0.5.0 snapshot KPI strip: 7 principles (+1 PWA), 20 real-app acceptance checks (5 PWA), 3 AI hosts from one folder, and 10 plugin files (~44 KiB, text + icon only).">
 </p>
 
 ## 🧭 At a glance
@@ -49,7 +49,7 @@ is read only when count-up or scroll animations are in scope).
 flowchart LR
     accTitle: One plugin folder, three hosts
     accDescr: plugins/webapp7 holds manifests for Antigravity CLI, Claude Code, and Codex. All three load skills/webapp7/SKILL.md, which points to references/webapp-principles.md (rules 1-7 and 20 checks) and optionally references/motion.md.
-    SRC["📁 plugins/webapp7<br/>10 files · ~43 KiB"]:::src
+    SRC["📁 plugins/webapp7<br/>9 text files + 1 icon"]:::src
     SRC --> AGM["plugin.json"]:::cyan --> AG["🪐 Antigravity CLI<br/>/webapp7"]:::cyan
     SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp7:webapp7"]:::amber
     SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp7:webapp7"]:::violet
@@ -66,9 +66,8 @@ flowchart LR
 ```
 
 > [!NOTE]
-> Every badge, SVG chart, sequence diagram, and GIF/PNG asset under `docs/art/` is produced by zero-dependency
-> Python 3 standard-library generators — `tools/generate_art.py` (enforced by `python tools/generate_art.py --check` in CI)
-> and the [md-viz](https://github.com/Technoetic/md-viz) stdlib suite (`docs/art/mdviz/`).
+> CI regenerates the badges, diagrams, count-up and two [md-viz](https://github.com/Technoetic/md-viz) banners
+> from repository data and compares the bytes. The remaining md-viz illustrations are maintained separately.
 
 ## 🧱 The seven principles
 
@@ -80,7 +79,7 @@ flowchart LR
 | **4** | **Async loading & rendering** | Core | Use `async`/`await`; render loading, empty, success, and error states; cancel or guard stale races. |
 | **5** | **Single entry & screen URLs** | Core | Give screens shareable URLs; deep links, refresh, and Back/Forward work; missing assets/APIs return real `404`. |
 | **6** | **Safe deployment updates** | Core | Open tabs detect a changed build (including rollback) and full-load the target URL on the next clean navigation. |
-| **7** | **Installable PWA (iOS & Android)** | Optional | Stable manifest `id` + 192/512 icons, versioned service worker that preserves real `404`s and never hides a deploy, verified on real iOS & Android devices. |
+| **7** | **Installable PWA (iOS & Android)** | Optional | Stable manifest `id` + 192/512 icons, versioned service worker that preserves real `404`s and never hides a deploy. Verify on real iOS and Android devices. |
 
 Full canonical guide (English): [`references/webapp-principles.md`](plugins/webapp7/skills/webapp7/references/webapp-principles.md).
 
@@ -138,10 +137,10 @@ Full-document transition condition for target URL `u`:
 |---|---|
 | **Manifest** | `name`, `short_name`, `start_url`, `scope`, `display`, `theme_color`, `background_color`, 192 & 512 PNG icons, and a **stable `id`** (changing `id` duplicates installed apps). |
 | **Service worker** | HTTPS required. Cache the app shell for offline use without **hiding a deploy**; return HTML for screen routes only and send missing assets/APIs to the network so they stay real `404`s. |
-| **Deploy updates** | Service worker updates first, the page follows. Apply Rule 6 build-ID comparison to installed apps; never call `skipWaiting` + `clients.claim` while drafts or saves are in flight. |
-| **iOS** | *Add to Home Screen* only (no `beforeinstallprompt`). Installed apps use an **isolated data store** separate from Safari tabs — handle cold starts, tab returns, safe-area insets (`viewport-fit=cover`, `env(safe-area-inset-*)`), and `100vh`. |
-| **Android** | Capture `beforeinstallprompt` and surface install UI on user intent; verify system back gesture matches Rule 5 history semantics and resume shows no stale data. |
-| **Storage disclosure** | Disclose when data is device-local only; keep saves idempotent for safe reconnect retries and never mark a save complete before confirmation. |
+| **Deploy updates** | Check every tab before forcing `skipWaiting` or `clients.claim`. Keep old assets for existing clients. Apply Rule 6 to each clean navigation even while a worker waits. |
+| **iOS** | Explain Safari’s *Add to Home Screen*. Test standalone sessions, cold starts, safe areas and Back independently of the browser tab. |
+| **Android** | Before installation, capture `beforeinstallprompt` if available. Prompt once on a user gesture. Test dismissal and [no event](https://web.dev/articles/install-criteria) separately. After installation, hide install UI and check launcher, system Back and resume. |
+| **Storage** | Cache only public shell resources. Switch accounts offline and confirm drafts and queued writes stay with the original account. Confirm each save before reporting success. |
 
 <p align="center">
   <img src="docs/art/mdviz/pwa-timeline.svg" width="840" alt="Rule 7 installable PWA lifecycle timeline across 5 tracks: Manifest, SW Shell, Real 404, Deploy R6, and iOS/Android verification.">
@@ -207,7 +206,7 @@ $$
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/art/hero.png">
-    <img src="docs/art/hero.gif" width="840" alt="Live demonstration of the play-once cubic ease-out count-up rule showing webapp7 v0.4.0 metrics: 7 principles, 3 hosts, 2 PWA platforms, 20 real-app checks, 16 packaging tests, and 2 CI platforms.">
+    <img src="docs/art/hero.gif" width="840" alt="Live demonstration of the play-once cubic ease-out count-up rule showing webapp7 v0.5.0 metrics: 7 principles, 3 hosts, 2 PWA platforms, 20 real-app checks, 40 automated tests, and 2 CI platforms.">
   </picture>
 </p>
 
@@ -224,8 +223,8 @@ agy plugin install https://github.com/Technoetic/webapp7/tree/main/plugins/webap
 ```
 
 > [!TIP]
-> Pin to this immutable release: `https://github.com/Technoetic/webapp7/tree/v0.4.0/plugins/webapp7`
-> (a deterministic slim plugin ZIP + `SHA256SUMS.txt` are also attached to [Release v0.4.0](https://github.com/Technoetic/webapp7/releases/tag/v0.4.0)).
+> Pin to this immutable release: `https://github.com/Technoetic/webapp7/tree/v0.5.0/plugins/webapp7`
+> (a deterministic slim plugin ZIP + `SHA256SUMS.txt` are also attached to [Release v0.5.0](https://github.com/Technoetic/webapp7/releases/tag/v0.5.0)).
 
 ### 🤖 Claude Code
 
@@ -266,9 +265,23 @@ none, it explains the rules and invocation without creating an app.
   Skill discovery proves delivery, not guaranteed agent compliance.
 
 > [!CAUTION]
-> The plugin folder is the only thing an install receives: adding scripts, hooks, or a second skill folder
-> turns a ten-file text plugin into something the three hosts may load differently. Add files deliberately
-> and keep `tests/test_plugin.py` green.
+> The release ZIP contains **nine text files and one PNG icon**. Both build modes reject extra,
+> missing or linked files. Keep developer tools outside `plugins/webapp7/`.
+
+## 🧪 Verify a checkout
+
+Run these checks from the repository root with Python 3.12. The suite checks the instructions,
+release files and tools. The 20 app scenarios still require testing against an actual app.
+
+```sh
+python -m unittest discover -s tests -v
+python tools/generate_art.py --check
+python tools/build_release_zip.py --check-temp
+```
+
+With trusted CLIs installed, `python tools/verify_hosts.py` installs a temporary local copy for
+each host. It checks the version, enabled status and bytes of all ten files. Use `--codex`,
+`--claude` or `--agy` to select hosts. See [Contributing](CONTRIBUTING.md) for details.
 
 ## 📁 Repository layout
 
@@ -305,13 +318,19 @@ webapp7/                          ← Repository root
 │       ├── plugin.json           ← Antigravity CLI plugin manifest
 │       └── README.md             ← Standalone plugin-folder guide
 ├── tests/                        ← Automated verification suite
-│   └── test_plugin.py            ← 16 packaging, link, anchor, hygiene, art & ZIP tests
-├── tools/                        ← Zero-dependency Python stdlib build & art generators
-│   ├── build_release_zip.py      ← Deterministic UTC slim plugin ZIP + SHA256SUMS
-│   └── generate_art.py           ← docs/art/ generator & CI --check drift guard
+│   ├── test_contracts.py         ← Acceptance rows and critical instructions
+│   ├── test_plugin.py            ← Manifests, installation docs, links, art and ZIP
+│   ├── test_release_policy.py    ← Standalone package checks
+│   └── test_verify_hosts.py      ← CLI failure cases using simulated hosts
+├── tools/                        ← Python standard library only
+│   ├── templates/                ← README banner and snapshot SVG sources
+│   ├── build_release_zip.py      ← Deterministic plugin ZIP and SHA256SUMS
+│   ├── generate_art.py           ← Generate and compare README assets
+│   └── verify_hosts.py           ← Local CLI registration and file checks
+
 ├── .gitattributes                ← LF line-ending enforcement rules
 ├── .gitignore                    ← Ignored local build & cache artifacts
-├── CHANGELOG.md                  ← Versioned release history (v0.1.0–v0.4.0)
+├── CHANGELOG.md                  ← Versioned release history (v0.1.0–v0.5.0)
 ├── CODE_OF_CONDUCT.md            ← Community participation standards
 ├── CONTRIBUTING.md               ← Contribution workflow & verification commands
 ├── LICENSE                       ← MIT License
@@ -325,6 +344,6 @@ webapp7/                          ← Repository root
 
 Rules 1–6 are adapted from `docs/webapp-principles.md` in
 [Technoetic/agentic-vault](https://github.com/Technoetic/agentic-vault) (`v0.56.0`, MIT) for standalone
-installation. Rule 7 (installable web app on iOS and Android) was added in v0.4.0. Visuals are generated by
+installation. Rule 7 first shipped in v0.3.0. The project became `webapp7` in v0.4.0. Visuals are generated by
 [md-viz](https://github.com/Technoetic/md-viz) (MIT) and this repository's own Python stdlib scripts. Released under
 the [MIT License](LICENSE).

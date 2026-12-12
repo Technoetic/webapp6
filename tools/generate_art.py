@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Zero-dependency Python 3 stdlib generator for all webapp7 README art assets.
+"""Zero-dependency Python 3 stdlib generator for metric-based webapp7 README art assets.
 
 Generates deterministically under docs/art/:
   - docs/art/badges/*.svg     (7 two-tone WCAG-contrasted SVG badges)
+  - docs/art/mdviz/{hero,kpi}.svg (version, counts and size from the repository)
   - docs/art/hero.gif         (play-once 960x440 cubic ease-out count-up GIF89a, no loop ext)
   - docs/art/hero.png         (identical 960x440 final-frame PNG for prefers-reduced-motion)
   - docs/art/rule6-sequence.svg (vector sequence diagram for Rule 6 deployment updates)
@@ -19,6 +20,7 @@ import json
 import math
 from pathlib import Path
 import re
+from string import Template
 import struct
 import sys
 import unicodedata
@@ -115,9 +117,9 @@ def collect_repo_metrics() -> dict[str, object]:
         if ln.startswith("|") and not ln.startswith("| Check |") and not ln.startswith("|---")
     ]
 
-    test_tree = ast.parse((ROOT / "tests/test_plugin.py").read_text(encoding="utf-8"))
     test_count = sum(
-        1 for node in ast.walk(test_tree)
+        1 for path in (ROOT / "tests").rglob("test_*.py")
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
         if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")
     )
 
@@ -342,7 +344,7 @@ def render_hero(metrics: dict[str, object]) -> tuple[bytes, bytes]:
         ("HOSTS", int(metrics["hosts"]), 7),
         ("PWA PLATFORMS", int(metrics["pwa_platforms"]), 8),
         ("REAL-APP CHECKS", int(metrics["checks"]), 9),
-        ("PACKAGING TESTS", int(metrics["tests"]), 10),
+        ("REPO TESTS", int(metrics["tests"]), 10),
         ("CI PLATFORMS", int(metrics["ci_oses"]), 11),
     ]
     base = bytearray(w * h)
@@ -575,7 +577,14 @@ def build_all_assets() -> dict[Path, bytes]:
     ver = str(m["version"])
     kb = round(int(m["plugin_bytes"]) / 1024)
     hero_gif, hero_png = render_hero(m)
+
+    def banner(name: str) -> bytes:
+        template = ROOT / "tools" / "templates" / f"{name}.svg.in"
+        return Template(template.read_text(encoding="utf-8")).substitute(m, kb=kb).encode("utf-8")
+
     return {
+        ART / "mdviz" / "hero.svg": banner("hero"),
+        ART / "mdviz" / "kpi.svg": banner("kpi"),
         ART / "badges" / "release.svg": badge_svg("RELEASE", f"v{ver}", "#00F5D4"),
         ART / "badges" / "license.svg": badge_svg("LICENSE", "MIT", "#C8FF00"),
         ART / "badges" / "hosts.svg": badge_svg("HOSTS", "agy · Claude · Codex", "#38BDF8"),
@@ -597,10 +606,10 @@ def main(argv: list[str] | None = None) -> int:
 
     expected = build_all_assets()
     if args.check:
-        # README visuals made by the md-viz generators live beside the generated set and are not owned here.
+        # Check the two templated banners. Other md-viz visuals are independent.
         visible = [
             p for p in ART.rglob("*")
-            if p.is_file() and "mdviz" not in p.relative_to(ART).parts
+            if p.is_file() and (p in expected or "mdviz" not in p.relative_to(ART).parts)
         ]
         actual_files = set(visible)
         expected_files = set(expected)

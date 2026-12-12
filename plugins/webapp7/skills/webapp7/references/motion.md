@@ -1,16 +1,16 @@
 # Optional: Count-Up and Scroll Animations
 
-Apply these rules **only** for landing, portfolio, and introduction pages, KPI summary areas, or when the user explicitly requests them. Do **not** add motion to data-entry screens, tables, or live operational values. If any motion rule conflicts with the [six principles](webapp-principles.md), the six principles win.
+Apply these rules **only** for landing, portfolio, and introduction pages, KPI summary areas, or when the user explicitly requests them. Do **not** add motion to data-entry screens, tables, or live operational values. The applicable [web-app principles](webapp-principles.md) take priority over motion.
 
 ## Common
 
 - **Content first:** The page must remain complete without animation. Put final numbers and body copy directly in the HTML, and apply initial hidden or zero states (`0`, `opacity: 0`, optional `transform` offset) only via a class added by script. Readers with JavaScript disabled and search engines see the complete final values.
-- **Never break accessibility or find-in-page:** Do not hide elements with `visibility: hidden`, `display: none`, or the `hidden` attribute, because those remove content from screen readers, keyboard focus, and in-page search. For above-the-fold elements, either establish the initial state before first paint or skip entrance motion so final values do not flash to `0`.
+- **Keyboard and search.** Keep content in the accessibility tree and available to find-in-page. Avoid `visibility: hidden`, `display: none` and `hidden` for reveals. An element at `opacity: 0` can still receive focus. Keep interactive controls visible or reveal their entire container immediately on `:focus-within` with no delay or transition. Preserve the focus indicator and natural tab order. Skip entrance motion above the fold if it would flash the final value before counting.
 - **API-fed metrics (Rule 4):** Values loaded from an API cannot be hardcoded in HTML. Render distinct `loading`, `empty`, and `error` states, and never use `0` as a loading placeholder. Start a count-up only from a successful response, and abort if the screen unmounted or a newer request already settled. On subsequent refreshes within the same screen, update directly to the new value instead of counting up from `0` again.
 - **Reduced motion:** Under `prefers-reduced-motion: reduce`, skip motion and show the final state immediately.
 - **Observe once:** Script-driven reveals start once when entering the viewport (`IntersectionObserver`, calling `unobserve()` once triggered). Do not read layout geometry on every scroll event.
 - **Compositor-only properties:** Animate only `transform` and `opacity`. Never animate layout-triggering properties (`top`, `width`, `height`, `margin`), and reserve final space up front to prevent layout shifts.
-- **Print safety:** Printing captures the current scripted DOM state, so handle print explicitly: override initial hidden states in `@media print` (`opacity: 1; transform: none; animation: none; transition: none`) so final accessible text displays, or settle all count-ups to their target values on `beforeprint`.
+- **Print safety.** In `@media print`, reveal all sections at full opacity and disable transforms, animations and transitions. Also handle `beforeprint` by cancelling active frames and setting every ready count-up to its exact formatted final value, even if it has yet to enter the viewport. Prevent pending observers from restarting it. Preserve loading and error states for unavailable values.
 - **Modules, boundaries, and tokens (Rules 1–3):** Keep each motion feature in its own responsibility module. In new code without competing conventions, use a dedicated class per responsibility (for example `CountUp`, `Reveal`); if the project uses function components, hooks, or composables, separate the same responsibilities with those idioms rather than rewriting into classes. Define durations and easing curves as CSS design tokens.
 - **Lifecycle and BFCache (Rules 4–5):** When an SPA screen unmounts, cancel any active `requestAnimationFrame` with `cancelAnimationFrame` and call `disconnect()` on observers. Never attach cleanup to `unload`. If `pagehide` disconnects observers or cancels frames, reconnect them in `pageshow` when `event.persisted` is `true` (initialization code does not rerun on BFCache restoration): re-observe untriggered elements and snap interrupted count-ups to their final values. Deep links, refreshes, and Back/Forward restorations landing mid-page (`#anchor` or restored scroll offset) must never leave visible content stuck hidden.
 
@@ -33,7 +33,9 @@ Apply these rules **only** for landing, portfolio, and introduction pages, KPI s
 
 Append these checks to the real-app acceptance matrix whenever motion rules are in scope, marking any unexecuted item `untested`:
 
-- `prefers-reduced-motion: reduce`, JavaScript disabled, and Print Preview.
+- Check `prefers-reduced-motion: reduce` and JavaScript disabled separately.
+- Use Tab and Shift+Tab through unrevealed sections. Each focused control and its focus indicator must be immediately visible.
+- Open Print Preview mid-count with a section still offscreen. All sections and final values must print once. After closing the preview, counters must stay settled.
 - Direct mid-page `#anchor` navigation and Back/Forward scroll restoration (including BFCache restore).
 - Scrolling to the very bottom of the page: final elements and elements taller than the viewport reach their complete final state.
 - 4x CPU throttling: no frame-drop jank and zero layout shift.

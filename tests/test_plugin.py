@@ -19,7 +19,7 @@ INVISIBLE = {chr(c) for c in (
     0x202A, 0x202B, 0x202C, 0x202D, 0x202E, 0x2060, 0x2066, 0x2067, 0x2068,
     0x2069, 0x3164, 0xFFA0,
 )}
-TEXT_SUFFIXES = {".md", ".json", ".yml", ".yaml", ".py", ".txt", ".svg"}
+TEXT_SUFFIXES = {".md", ".json", ".yml", ".yaml", ".py", ".txt", ".svg", ".in"}
 TEXT_NAMES = {"LICENSE", ".gitattributes", ".gitignore"}
 # Catches local paths, profile folders, and e-mail addresses before a release.
 LEAK = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/](?![\\/])|[\\/]Users[\\/]|AppData|[\w.+-]+@[\w-]+\.[\w.]+")
@@ -158,6 +158,59 @@ class PackagingTests(unittest.TestCase):
         root = (ROOT / "LICENSE").read_bytes()
         self.assertEqual(root, (PLUGIN / "LICENSE").read_bytes())
         self.assertTrue(root.startswith(b"MIT License\n\nCopyright (c) 2026 Technoetic\n"))
+
+    def test_release_examples_match_host_invocations(self):
+        version = json.loads((PLUGIN / "plugin.json").read_bytes())["version"]
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        current = changelog.split("## ", 2)[1]
+        self.assertTrue(current.startswith(version + " "))
+        self.assertIn("nine text files and one PNG icon", current)
+        for invocation in ("/webapp7:webapp7", "$webapp7:webapp7", "/webapp7"):
+            self.assertIn(f"`{invocation}`", current)
+            for doc in (ROOT / "README.md", ROOT / "README.ko.md", PLUGIN / "README.md"):
+                self.assertIn(f"`{invocation} ", doc.read_text(encoding="utf-8"), doc)
+
+    def test_current_install_urls_and_release_badges(self):
+        version = json.loads((PLUGIN / "plugin.json").read_bytes())["version"]
+        for doc in (ROOT / "README.md", ROOT / "README.ko.md", PLUGIN / "README.md"):
+            text = doc.read_text(encoding="utf-8")
+            pins = re.findall(r"Technoetic/webapp7/tree/v([^/]+)/plugins/webapp7", text)
+            self.assertEqual(set(pins), {version}, doc)
+            if doc.parent == ROOT:
+                tags = re.findall(r"Technoetic/webapp7/releases/tag/v([\d.]+)", text)
+                self.assertEqual(set(tags), {version}, doc)
+                self.assertIn(f'alt="Release v{version}"', text, doc)
+                origin = text.split("## 🧬", 1)[1]
+                self.assertRegex(origin, r"v0\.3\.0[\s\S]+v0\.4\.0", doc)
+
+    def test_banner_metrics_and_accessible_text_match_the_repository(self):
+        from tools.generate_art import collect_repo_metrics
+
+        metrics = collect_repo_metrics()
+        version = metrics["version"]
+        count = metrics["tests"]
+        kb = round(metrics["plugin_bytes"] / 1024)
+        for name, fields in {
+            "hero": [f"V{version}", f"{count} TESTS", f"{metrics['checks']} CHECKS"],
+            "kpi": [f"v{version}", f"~{kb} KiB"],
+        }.items():
+            svg = ET.parse(ROOT / f"docs/art/mdviz/{name}.svg")
+            visible = " ".join(element.text or "" for element in svg.iter("{http://www.w3.org/2000/svg}text"))
+            for field in fields:
+                self.assertIn(field, visible, name)
+        for doc in ("README.md", "README.ko.md"):
+            text = (ROOT / doc).read_text(encoding="utf-8")
+            self.assertIn(f'alt="Tests: {count}"', text)
+            for image in ("mdviz/hero.svg", "mdviz/kpi.svg", "hero.gif"):
+                alt = re.search(rf'src="docs/art/{re.escape(image)}"[^>]*alt="([^"]+)"', text)
+                self.assertIsNotNone(alt, image)
+                self.assertIn(f"v{version}", alt[1])
+                if "kpi" in image:
+                    self.assertIn(f"{kb} KiB", alt[1])
+                else:
+                    phrase = f"{count} automated tests" if doc == "README.md" else f"자동 검사 {count}건"
+                    self.assertIn(phrase, alt[1])
+            self.assertIn(f'alt="Plugin payload: {metrics["plugin_files"]} files · {kb} KiB"', text)
 
     def test_single_skill_with_valid_front_matter(self):
         skills = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
@@ -326,6 +379,9 @@ class PackagingTests(unittest.TestCase):
         self.assertIn("persist-credentials: false", ci)
         self.assertIn("tools/generate_art.py --check", ci)
         self.assertIn("tools/build_release_zip.py --check-temp", ci)
+        self.assertIn("python -m unittest discover -s tests", ci)
+        self.assertIn("tools/build_release_zip.py --out", ci)
+        self.assertIn("os: [ubuntu-latest, windows-latest]", ci)
 
     def test_community_and_security_files_exist(self):
         for rel in (

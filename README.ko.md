@@ -1,13 +1,13 @@
 <h1 align="center">⚡ webapp7</h1>
 
 <p align="center">
-  <b>웹앱 7원칙(기본 6원칙 + 선택형 iOS·안드로이드 설치형 PWA)을 Antigravity CLI(<code>agy</code>), Claude Code, Codex에 한 번에 설치하는 스킬 플러그인입니다.</b><br>
+  <b>웹앱 7원칙(기본 6원칙 + 선택형 iOS·안드로이드 설치형 PWA)을 Antigravity CLI(<code>agy</code>), Claude Code, Codex에서 같은 방식으로 적용하는 스킬 플러그인입니다.</b><br>
   AI 코딩 에이전트가 웹앱을 만들거나 고치거나 검토할 때 사용합니다. 선택 항목으로 카운트업 숫자와 스크롤 애니메이션 규칙도 함께 담겨 있습니다.
 </p>
 
 <div align="center">
 
-<a href="https://github.com/Technoetic/webapp7/releases/tag/v0.4.0"><img src="docs/art/badges/release.svg" alt="Release v0.4.0"></a>
+<a href="https://github.com/Technoetic/webapp7/releases/tag/v0.5.0"><img src="docs/art/badges/release.svg" alt="Release v0.5.0"></a>
 <a href="LICENSE"><img src="docs/art/badges/license.svg" alt="License MIT"></a>
 <a href="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml"><img src="https://github.com/Technoetic/webapp7/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 <a href="#-설치"><img src="docs/art/badges/hosts.svg" alt="Hosts: agy, Claude, Codex"></a>
@@ -15,18 +15,18 @@
 <a href="#-웹앱-7원칙"><img src="docs/art/badges/principles.svg" alt="Principles: 7 (6 + PWA)"></a>
 <a href="#-제7원칙-설치형-웹앱-ios안드로이드-pwa"><img src="docs/art/mdviz/badge-pwa.svg" alt="Rule 7: iOS & Android PWA"></a>
 <a href="#-실제-앱-합격-기준"><img src="docs/art/badges/checks.svg" alt="Real-app checks: 20"></a>
-<a href="tests/test_plugin.py"><img src="docs/art/badges/tests.svg" alt="Tests: 16"></a>
-<a href="#-하는-일과-하지-않는-일"><img src="docs/art/badges/payload.svg" alt="Plugin payload: 10 files · 43 KiB"></a>
+<a href="tests/"><img src="docs/art/badges/tests.svg" alt="Tests: 40"></a>
+<a href="#-하는-일과-하지-않는-일"><img src="docs/art/badges/payload.svg" alt="Plugin payload: 10 files · 44 KiB"></a>
 
 </div>
 
 <p align="center">
-  <img src="docs/art/mdviz/hero.svg" width="880" alt="webapp7 v0.4.0 히어로 배너: 웹앱 7원칙(기본 6원칙 + iOS·안드로이드 PWA), 실제 앱 검증 20건, 3호스트, 16시험, MIT.">
+  <img src="docs/art/mdviz/hero.svg" width="880" alt="webapp7 v0.5.0 히어로 배너: 웹앱 7원칙(기본 6원칙 + iOS·안드로이드 PWA), 실제 앱 검증 20건, 3호스트, 자동 검사 40건, MIT.">
 </p>
 
 <div align="center">
 
-[English README](README.md) · [변경 이력](CHANGELOG.md) · [보안](SECURITY.md) · [기여 안내](CONTRIBUTING.md) · [MIT 라이선스](LICENSE) · **v0.4.0**
+[English README](README.md) · [변경 이력](CHANGELOG.md) · [보안](SECURITY.md) · [기여 안내](CONTRIBUTING.md) · [MIT 라이선스](LICENSE) · **v0.5.0**
 
 </div>
 
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/art/mdviz/kpi.svg" width="880" alt="webapp7 v0.4.0 핵심 지표: 7원칙(+1 PWA), 실제 앱 검증 20건(+5), 3호스트(단일 폴더), 플러그인 10개 파일(~43 KiB, 텍스트 + 아이콘 전용).">
+  <img src="docs/art/mdviz/kpi.svg" width="880" alt="webapp7 v0.5.0 핵심 지표: 7원칙(+1 PWA), 실제 앱 검증 20건(PWA 5건), 3호스트(단일 폴더), 플러그인 10개 파일(~44 KiB, 텍스트 + 아이콘 전용).">
 </p>
 
 ## 🧭 한눈에 보기
@@ -49,7 +49,7 @@
 flowchart LR
     accTitle: 하나의 플러그인 폴더, 세 호스트
     accDescr: plugins/webapp7 폴더가 Antigravity CLI, Claude Code, Codex 매니페스트를 모두 담고 하나의 SKILL.md와 두 참고 문서로 연결됩니다.
-    SRC["📁 plugins/webapp7<br/>10개 파일 · ~43 KiB"]:::src
+    SRC["📁 plugins/webapp7<br/>텍스트 9개 + 아이콘 1개"]:::src
     SRC --> AGM["plugin.json"]:::cyan --> AG["🪐 Antigravity CLI<br/>/webapp7"]:::cyan
     SRC --> CCM[".claude-plugin/plugin.json"]:::amber --> CC["🤖 Claude Code<br/>/webapp7:webapp7"]:::amber
     SRC --> CXM[".codex-plugin/plugin.json"]:::violet --> CX["🧠 Codex<br/>$webapp7:webapp7"]:::violet
@@ -66,9 +66,8 @@ flowchart LR
 ```
 
 > [!NOTE]
-> `docs/art/`의 모든 배지·SVG 차트·시퀀스 도식·GIF/PNG는 외부 패키지 없이 Python 3 표준 라이브러리만으로
-> 동작하는 `tools/generate_art.py`(CI `--check`로 드리프트 차단)와 [md-viz](https://github.com/Technoetic/md-viz)
-> 표준 라이브러리 생성기(`docs/art/mdviz/`)로 만듭니다.
+> CI가 저장소에서 버전과 수치를 읽어 배지·도식·카운트업 및 [md-viz](https://github.com/Technoetic/md-viz) 배너 두 개를 다시 만들고
+> 바이트 단위로 비교합니다. 나머지 md-viz 그림은 별도로 관리합니다.
 
 ## 🧱 웹앱 7원칙
 
@@ -138,10 +137,10 @@ flowchart LR
 |---|---|
 | **매니페스트** | `name`·`short_name`·`start_url`·`scope`·`display`·`theme_color`·`background_color`, 192·512 PNG 아이콘, **고정 `id`**(`id`가 바뀌면 설치본이 중복됨). |
 | **서비스 워커** | HTTPS 필수. 오프라인 앱 셸을 캐시하되 **배포를 숨기지 않음** — 화면 경로에만 HTML을 돌려주고 없는 자산·API는 네트워크로 보내 진짜 `404` 유지. |
-| **배포 갱신** | 서비스 워커가 먼저 갱신되고 페이지가 따라감. 제6원칙 빌드 ID 비교를 설치본에도 적용하며, 초안·저장 중일 때 `skipWaiting`+`clients.claim` 강제 전환 금지. |
-| **iOS** | *홈 화면에 추가*만 지원(`beforeinstallprompt` 없음). 설치본은 사파리 탭과 **별도 저장소**를 쓰므로 콜드 스타트·탭 복귀·안전 영역(`viewport-fit=cover`·`env(safe-area-inset-*)`)·`100vh` 점검. |
-| **안드로이드** | `beforeinstallprompt`를 보관해 사용자 요청 시 표시; 뒤로 가기 제스처와 제5원칙 history 정합 및 재개 시 낡은 데이터 없음 확인. |
-| **저장 고지** | 기기 로컬에만 저장되는 데이터는 명확히 고지; 재연결 시 안전한 멱등 저장과 서버/저장소 확인 후 완료 표시. |
+| **배포 갱신** | `skipWaiting`이나 `clients.claim`을 강제하기 전에 모든 탭의 편집·저장 상태를 확인합니다. 이전 버전 자산을 유지하고 새 워커가 대기 중이어도 저장이 끝난 탭에는 제6원칙을 적용합니다. |
+| **iOS** | Safari의 *홈 화면에 추가*를 안내합니다. 설치본 세션과 최초 실행, 안전 영역, 뒤로 가기를 브라우저 탭과 별도로 검증합니다. |
+| **안드로이드** | 설치 전에 `beforeinstallprompt`를 받으면 사용자 동작으로 한 번만 표시합니다. 거절한 경우와 [이벤트가 없는 경우](https://web.dev/articles/install-criteria)를 따로 확인합니다. 설치 후에는 설치 버튼을 숨기고 아이콘 실행·시스템 뒤로 가기·복귀를 점검합니다. |
+| **저장** | 공개 앱 셸만 캐시합니다. 오프라인에서 계정을 바꿔도 초안과 전송 대기 작업이 원래 계정에만 남는지 확인합니다. 저장 성공을 확인하고 완료로 표시합니다. |
 
 <p align="center">
   <img src="docs/art/mdviz/pwa-timeline.svg" width="840" alt="제7원칙 설치형 웹앱 5트랙 수명주기 타임라인: 매니페스트, 서비스 워커 셸, 진짜 404, 제6원칙 배포 갱신, iOS·안드로이드 실기 검증.">
@@ -207,7 +206,7 @@ $$
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/art/hero.png">
-    <img src="docs/art/hero.gif" width="840" alt="webapp7 v0.4.0 지표(7원칙, 3호스트, PWA 2플랫폼, 20개 실제 앱 검증, 16개 패키징 시험, 2개 CI OS)를 1.2초 동안 한 번만 카운트업하는 모션 시연.">
+    <img src="docs/art/hero.gif" width="840" alt="webapp7 v0.5.0 지표(7원칙, 3호스트, PWA 2플랫폼, 20개 실제 앱 검증, 자동 검사 40건, 2개 CI OS)를 1.2초 동안 한 번만 카운트업하는 모션 시연.">
   </picture>
 </p>
 
@@ -224,8 +223,8 @@ agy plugin install https://github.com/Technoetic/webapp7/tree/main/plugins/webap
 ```
 
 > [!TIP]
-> 이 불변 릴리스에 고정하려면 `https://github.com/Technoetic/webapp7/tree/v0.4.0/plugins/webapp7`을 사용하세요.
-> [릴리스 v0.4.0](https://github.com/Technoetic/webapp7/releases/tag/v0.4.0)에 결정적 슬림 플러그인 ZIP과 `SHA256SUMS.txt`도 첨부되어 있습니다.
+> 이 불변 릴리스에 고정하려면 `https://github.com/Technoetic/webapp7/tree/v0.5.0/plugins/webapp7`을 사용하세요.
+> [릴리스 v0.5.0](https://github.com/Technoetic/webapp7/releases/tag/v0.5.0)에 결정적 슬림 플러그인 ZIP과 `SHA256SUMS.txt`도 첨부되어 있습니다.
 
 ### 🤖 Claude Code
 
@@ -266,8 +265,22 @@ codex plugin add webapp7@technoetic-webapp7
   지침 전달을 뜻할 뿐 준수 자체를 보장하지 않습니다.
 
 > [!CAUTION]
-> 설치 시 호스트에 전달되는 범위는 `plugins/webapp7/` 폴더 전체입니다. 스크립트·훅·두 번째 스킬 폴더를
-> 추가하면 10개 텍스트 플러그인의 동작이 세 호스트에서 달라질 수 있으므로 변경 후 반드시 `tests/test_plugin.py`를 통과시키세요.
+> 배포 ZIP에는 **텍스트 파일 9개와 PNG 아이콘 1개**가 들어갑니다. 일반 빌드와 재현성 검사 모두 추가·누락·링크 파일을
+> 발견하면 중단합니다. 개발 도구는 `plugins/webapp7/` 밖에 둡니다.
+
+## 🧪 저장소 검증
+
+저장소 루트에서 Python 3.12로 지침과 배포 파일, 도구를 검사합니다. 실제 앱 검증 20건은 대상 앱에서 별도로 수행합니다.
+
+```sh
+python -m unittest discover -s tests -v
+python tools/generate_art.py --check
+python tools/build_release_zip.py --check-temp
+```
+
+신뢰할 수 있는 CLI가 설치되어 있으면 `python tools/verify_hosts.py`로 각 호스트의 임시 프로필에 로컬 사본을 설치하고
+버전과 활성화 상태, 파일 10개의 바이트를 비교할 수 있습니다. `--codex`, `--claude`, `--agy`로 검사할 호스트를
+선택할 수 있습니다. 자세한 절차는 [기여 안내](CONTRIBUTING.md)를 참조하세요.
 
 ## 📁 저장소 구조
 
@@ -304,13 +317,19 @@ webapp7/                          ← 저장소 루트
 │       ├── plugin.json           ← Antigravity CLI 플러그인 매니페스트
 │       └── README.md             ← 플러그인 폴더 단독 안내
 ├── tests/                        ← 자동 검증 테스트 스위트
-│   └── test_plugin.py            ← 16개 패키징·링크·앵커·위생·아트·ZIP 시험
-├── tools/                        ← 무의존성 Python stdlib 빌드·아트 생성기
-│   ├── build_release_zip.py      ← 결정적 UTC 슬림 플러그인 ZIP + SHA256SUMS 생성기
-│   └── generate_art.py           ← docs/art/ 생성기 및 CI --check 드리프트 가드
+│   ├── test_contracts.py         ← 실제 앱 검증 항목과 필수 지침 검사
+│   ├── test_plugin.py            ← 매니페스트·설치 문서·링크·그림·ZIP 검사
+│   ├── test_release_policy.py    ← 독립 패키지 빌드 검사
+│   └── test_verify_hosts.py      ← CLI 실패 상황 모의 검사
+├── tools/                        ← Python 표준 라이브러리만 사용
+│   ├── templates/                ← README 배너와 핵심 지표 SVG 원본
+│   ├── build_release_zip.py      ← 재현 가능한 플러그인 ZIP과 SHA256SUMS 생성
+│   ├── generate_art.py           ← README 그림 생성 및 비교
+│   └── verify_hosts.py           ← 로컬 CLI 등록 및 파일 대조
+
 ├── .gitattributes                ← LF 줄바꿈 강제 설정
 ├── .gitignore                    ← 로컬 캐시·임시 산출물 제외 설정
-├── CHANGELOG.md                  ← 버전별 변경 이력 (v0.1.0–v0.4.0)
+├── CHANGELOG.md                  ← 버전별 변경 이력 (v0.1.0–v0.5.0)
 ├── CODE_OF_CONDUCT.md            ← 커뮤니티 행동 강령
 ├── CONTRIBUTING.md               ← 기여 절차 및 로컬 검증 명령
 ├── LICENSE                       ← MIT 라이선스
@@ -323,6 +342,7 @@ webapp7/                          ← 저장소 루트
 ## 🧬 출처 및 라이선스
 
 기본 6원칙(1–6)은 [Technoetic/agentic-vault](https://github.com/Technoetic/agentic-vault) (`v0.56.0`, MIT)의
-`docs/webapp-principles.md`를 독립 설치용으로 옮긴 것이며, v0.4.0에서 제7원칙(iOS·안드로이드 설치형 PWA)을
-더했습니다. 시각 자산은 [md-viz](https://github.com/Technoetic/md-viz) (MIT)와 저장소 자체 Python 표준 라이브러리
+`docs/webapp-principles.md`를 독립 설치용으로 옮겼습니다. 제7원칙은 v0.3.0에 추가했고 v0.4.0에서 이름을
+`webapp7`으로 바꿨습니다. 시각 자산은 [md-viz](https://github.com/Technoetic/md-viz) (MIT)와 저장소 자체 Python 표준 라이브러리
+
 스크립트로 생성했습니다. [MIT 라이선스](LICENSE)로 배포됩니다.

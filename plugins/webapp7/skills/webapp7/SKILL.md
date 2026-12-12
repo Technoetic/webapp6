@@ -1,18 +1,18 @@
 ---
 name: webapp7
-description: "Use when creating, changing, or reviewing a web app: JavaScript/CSS structure, screen and service boundaries, async data loading, routing and deep links, deployment updates for already-open tabs, or cache behavior. Optional rules cover count-up numbers and scroll animations on landing, portfolio, and introduction pages, KPI summary areas, or on request. 웹앱을 만들거나 고치거나 검토할 때 6원칙과 선택 항목(카운트업·스크롤 애니메이션)을 적용한다."
+description: "Use when creating, changing, or reviewing a web app, including JavaScript/CSS structure, screen and service boundaries, async data loading, routing, deep links, deployment updates in open tabs, or caching. Seven principles cover six core rules and optional Rule 7 for installable PWA work on iOS and Android, manifests, service worker updates and offline behavior. Optional count-ups and scroll animations apply to landing, portfolio and introduction pages, KPI summaries, or on request. Skip general explanations and documents that merely mention websites. 웹앱 개발·수정·검토에 핵심 6원칙을 적용한다. iOS·Android PWA 설치, 매니페스트, 서비스 워커 업데이트, 오프라인 동작을 다룰 때는 7번째 원칙을 추가한다. 카운트업과 스크롤 애니메이션은 선택 사항이다. 개념 설명이나 웹사이트를 언급한 일반 문서에는 적용하지 않는다."
 ---
 
-# webapp7 — six web-app principles
+# webapp7 — Seven web-app principles
 
-Apply six rules when building, changing, or reviewing a web app. The current user's
-instructions and project policies take priority; follow the workflow and framework already
+Apply six core rules to web apps and optional Rule 7 to installable PWAs. The current user's
+instructions and project policies take priority. Follow the workflow and framework already
 chosen, and keep an existing structure when it meets the same responsibility. Reading this
 skill grants no permission to install, deploy, rewrite a project, change host settings, or
 save documents.
 
 **Required reading:** before implementing or reviewing, read the canonical
-[six-rule guide and real-app acceptance matrix](references/webapp-principles.md).
+[seven-principle guide and real-app acceptance matrix](references/webapp-principles.md).
 When the page calls for count-up numbers or scroll animations, also read the
 [optional motion rules](references/motion.md). This checklist does not replace them.
 
@@ -29,8 +29,8 @@ When the page calls for count-up numbers or scroll animations, also read the
 4. Report what you actually verified separately from what is untested.
 
 If the invocation names no target, apply the rules to the web-app work in the current
-conversation. If there is none, explain the six rules, the optional motion rules, and how
-to invoke this skill — do not create an app.
+conversation. If there is none, explain the seven principles, the optional motion rules,
+and how to invoke this skill. Do not create an app.
 
 Invocation: Claude Code `/webapp7:webapp7 <request>`, Codex `$webapp7:webapp7 <request>`,
 Antigravity CLI `/webapp7 <request>` (per the Antigravity docs). Hosts may also select the
@@ -42,7 +42,7 @@ Use for app creation, changes, and reviews, including stale code after deploymen
 broken deep links. Ordinary documents that mention websites, or explanations of web
 concepts, do not start app work.
 
-## Six-rule checklist
+## Seven principles (six core rules and optional Rule 7)
 
 | Rule | Required outcome |
 |---|---|
@@ -52,7 +52,7 @@ concepts, do not start app work.
 | 4. Async loading | Use async/await for I/O and dependent rendering; handle loading, HTTP/errors, cancellation, and stale-response races. |
 | 5. Single entry | Give screens URLs; support direct deep links, refresh, Back/Forward, and genuine asset/API 404s. |
 | 6. Deployment updates | Detect changed app code in already-open tabs; automatically load the intended target as a full document on the next clean navigation, protecting edits and saves. |
-| 7. Installable PWA (optional) | When the app is installable, add one manifest with 192/512 icons on a stable `id`, a versioned service worker that keeps real 404s and never hides a deploy, and working iOS *Add to Home Screen* plus Android install on real devices. |
+| 7. Installable PWA (optional) | Use one manifest with a stable `id` and 192/512 PNG icons. Keep real 404s and deployments visible through a versioned service worker. Verify iOS *Add to Home Screen* and Android installation on real devices. |
 
 ## Rule 6 must remain explicit
 
@@ -85,13 +85,16 @@ API-fed numbers never use `0` as a placeholder. The full rules and their extra c
 
 ## Installable web app (iOS and Android PWA)
 
-When the product ships an installable web app, apply Rule 7 on both platforms; a plain
-website is not required to. HTTPS origin, one manifest (`name`, `short_name`, `start_url`,
-`scope`, `display`, 192/512 PNG icons, stable `id`), a versioned service worker that never
-hides a deploy and never returns HTML for missing assets or APIs, and the Rule 6 update path
-applied to the installed app. iOS installs via *Add to Home Screen* with no
-`beforeinstallprompt` and its own data store; Android uses `beforeinstallprompt` and browser
-integration. Verify the installed app on a real iOS and Android device, not just a tab.
+Apply Rule 7 when installation is requested or intended. Use HTTPS, one manifest and
+a versioned service worker. Isolate offline data by account and protect drafts across
+open tabs during updates. Verify on real iOS and Android devices.
+
+- **Before installation** on iOS, explain *Add to Home Screen*. On Android, offer an
+  install button only when `beforeinstallprompt` is available. Prompt on user action
+  and give browser-menu guidance where supported if no event arrives.
+- **After installation** suppress install prompts. Check standalone launch, Back,
+  offline use and the Rule 6 update path. Verify the installed session independently
+  of any browser tab.
 
 ## Verify and report
 

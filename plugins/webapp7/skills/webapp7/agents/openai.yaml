@@ -1,4 +1,4 @@
 interface:
-  display_name: "webapp7 · Six Web-App Principles"
-  short_description: "Apply six web-app principles (modules, layered CSS, boundaries, async, navigable URLs, safe deployment updates; optional installable PWA on iOS and Android) plus optional motion rules."
-  default_prompt: "$webapp7:webapp7 Review this web app against the six webapp7 principles and report verified and untested items separately."
+  display_name: "webapp7 · Seven Web-App Principles"
+  short_description: "Six core web-app rules and optional PWA guidance"
+  default_prompt: "$webapp7:webapp7 Review this app against the six core rules and optional Rule 7 for installable PWAs. Separate verified findings from untested behavior."

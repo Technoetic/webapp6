@@ -1,6 +1,6 @@
 # Contributing to webapp7
 
-Contributions that sharpen the six principles, tighten the real-app acceptance checks, or improve
+Contributions that sharpen the seven principles, tighten the real-app acceptance checks, or improve
 three-host plugin packaging are welcome.
 
 ## Development workflow
@@ -10,7 +10,7 @@ three-host plugin packaging are welcome.
    servers, or network calls).
 3. Keep all three host manifests (`plugin.json`, `.claude-plugin/plugin.json`,
    `.codex-plugin/plugin.json`) and `.claude-plugin/marketplace.json` synchronized.
-4. When version numbers, checks, or test counts change, regenerate the README assets with Python 3
+4. When version numbers, checks, or test counts change, regenerate the README assets with Python 3.12
    (standard library only):
 
    ```sh
@@ -25,12 +25,13 @@ three-host plugin packaging are welcome.
    python tools/build_release_zip.py --check-temp
    ```
 
-   If you have Claude Code or Antigravity CLI installed, also verify:
-
-   ```sh
-   claude plugin validate --profile directory plugins/webapp7
-   agy plugin validate --strict plugins/webapp7
-   ```
+6. Before a release, run `python tools/verify_hosts.py` with trusted, installed CLI binaries.
+   This uses local catalogs and temporary profiles. Pass e.g. `--claude --codex` to run a subset
+   or `--agy /path/to/agy` to choose a binary. Missing requested CLIs fail the check.
+   Report CLI versions, registration and file matches separately from live agent or device tests.
+7. Check that both READMEs point to the new release and that the release notes preserve the
+   literal `$webapp7:webapp7` prompt. Pass a UTF-8 notes file to the release tool to avoid shell
+   expansion. Compare the published ZIP and checksum with the tag build.
 
 ## Style and hygiene
 

@@ -1,13 +1,13 @@
 ---
 name: Rule or check proposal
-about: Propose a refinement to one of the six principles, motion rules, or acceptance checks
+about: Propose a refinement to one of the seven principles, motion rules, or acceptance checks
 title: "proposal: "
 labels: enhancement
 ---
 
 ## Target rule or check
 
-- Section (`Rule 1–6` / `Acceptance matrix` / `motion.md`):
+- Section (`Rule 1–7` / `Acceptance matrix` / `motion.md`):
 
 ## Motivation and real-app evidence
 

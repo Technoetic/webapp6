@@ -1,8 +1,8 @@
 {
   "name": "webapp7",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "MIT",
-  "description": "Six web-app principles for building, changing, and reviewing web apps (responsibility modules, layered CSS, screen/service boundaries, async loading, navigable URLs, safe deployment updates for already-open tabs; optional installable PWA on iOS and Android) plus optional count-up and scroll-animation rules.",
+  "description": "Seven web-app principles for building and reviewing apps. Six core rules cover JavaScript modules, layered CSS, screen and service boundaries, asynchronous data, navigation and safe updates in open tabs. Optional Rule 7 covers installable PWAs on iOS and Android. Motion guidance covers count-ups and scroll animations.",
   "author": {
     "name": "Technoetic"
   },

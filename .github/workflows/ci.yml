@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run packaging, link, anchor, and hygiene tests
+      - name: Run guide, packaging, host tooling and documentation tests
         run: python -m unittest discover -s tests -v
 
       - name: Verify generated README art is reproducible and up to date
@@ -41,3 +41,6 @@ jobs:
 
       - name: Verify deterministic slim plugin release ZIP
         run: python tools/build_release_zip.py --check-temp
+
+      - name: Record release ZIP digest
+        run: python tools/build_release_zip.py --out "${{ runner.temp }}/webapp7"

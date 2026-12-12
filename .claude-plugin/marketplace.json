@@ -1,6 +1,6 @@
 {
   "name": "technoetic-webapp7",
-  "description": "Marketplace for webapp7, six web-app principles with optional count-up and scroll-animation rules.",
+  "description": "Install webapp7 for six core web-app rules, optional PWA checks and accessible motion guidance.",
   "owner": {
     "name": "Technoetic"
   },
@@ -8,8 +8,8 @@
     {
       "name": "webapp7",
       "source": "./plugins/webapp7",
-      "description": "Six web-app principles for building, changing, and reviewing web apps (responsibility modules, layered CSS, screen/service boundaries, async loading, navigable URLs, safe deployment updates for already-open tabs; optional installable PWA on iOS and Android) plus optional count-up and scroll-animation rules.",
-      "version": "0.4.0"
+      "description": "Seven web-app principles for building and reviewing apps. Six core rules cover JavaScript modules, layered CSS, screen and service boundaries, asynchronous data, navigation and safe updates in open tabs. Optional Rule 7 covers installable PWAs on iOS and Android. Motion guidance covers count-ups and scroll animations.",
+      "version": "0.5.0"
     }
   ]
 }
